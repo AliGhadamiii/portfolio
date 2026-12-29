@@ -1,0 +1,3905 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>علی قدمی — Product Designer &amp; Design System Engineer</title>
+  <meta name="description" content="پورتفولیوی علی قدمی — Product Designer و Design System Engineer. شامل کیس‌استادی دیزاین سیستم چندبرندی و نمونه‌کارهای طراحی محصول وب، موبایل و SaaS." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="علی قدمی — Product Designer &amp; Design System Engineer" />
+  <meta property="og:description" content="منطق سیستمی یکپارچه، شخصیت مستقل برای هر پروژه. نمونه‌کارهای واقعی در طراحی محصول وب، موبایل، SaaS و معماری دیزاین سیستم چندبرندی." />
+  <meta name="theme-color" content="#07070A" />
+  <!-- Favicon اختصاصی با لوگوی A -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%2309090B'/%3E%3Cpath d='M20 77L67 26C71.5 21.1 80 23 80 31V69C80 73.5 76.5 77 72 77H60C55 77 52 73.8 52 69V63.5C52 58.2 56.2 55.8 61 58.3L70.6 63.4C72.3 64.3 73.5 63.3 73.5 61.3V37.2C73.5 34.8 72.1 34.8 70.5 36.6L37.5 72.4C35.2 74.9 32.8 77 29.2 77H20Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — EDITORIAL GALLERY SYSTEM (WARM PAPER + DEEP OBSIDIAN)
+       ========================================================================== */
+    :root {
+      --canvas: #F8F8F6;
+      --surface: #FFFFFF;
+      --surface-subtle: #F2F2EE;
+      --ink: #111113;
+      --ink-secondary: #3F3F46;
+      --muted: #71717A;
+      --muted-light: #A1A1AA;
+      --hairline: #E4E4E7;
+      --hairline-strong: #D4D4D8;
+
+      --stage-bg: #0B0B0E;
+      --stage-surface: #131318;
+      --stage-surface-2: #1A1A22;
+      --stage-border: rgba(255, 255, 255, 0.09);
+      --stage-ink: #FAFAFA;
+      --stage-muted: #A1A1AA;
+
+      --accent-ds: #3B5BDB;
+      --accent-bordar: #0E7A56;
+      --accent-mahsa: #6D28D9;
+      --accent-testady: #2563EB;
+
+      --ok-bg: #ECFDF5;
+      --ok-ink: #065F46;
+      --ok-border: #A7F3D0;
+      --warn-bg: #FFFBEB;
+      --warn-ink: #92400E;
+      --warn-border: #FDE68A;
+      --err-bg: #FEF2F2;
+      --err-ink: #991B1B;
+      --err-border: #FECACA;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --max-w: 1380px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--canvas);
+    }
+
+    body {
+      font-family: 'IRANYekanXFaNum', 'IRANSansX', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', 'Inter', ui-monospace, monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .tnum {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       2. QUIET EDITORIAL NAVIGATION BAR + READING PROGRESS
+       ========================================================================== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(17, 17, 19, 0.06);
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--ink);
+      transition: width 80ms linear;
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(248, 248, 246, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .site-nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 13px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .brand-mark:hover {
+      transform: translateY(-1px);
+      opacity: 0.9;
+    }
+
+    .brand-logo-svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: color 0.18s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+    }
+
+    .nav-links a .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted-light);
+      margin-left: 4px;
+    }
+
+    .pdf-btn {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .pdf-btn:hover {
+      background: #27272A;
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       3. LAYOUT SHELL & TYPOGRAPHIC RHYTHM
+       ========================================================================== */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       4. EDITORIAL COVER / HERO
+       ========================================================================== */
+    .hero {
+      padding: 68px 0 76px;
+      background-image:
+        linear-gradient(to right, rgba(17, 17, 19, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 19, 0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 28px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .status-pill::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: end;
+    }
+
+    .hero-name {
+      font-size: clamp(40px, 6vw, 68px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .hero-role {
+      margin-top: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(15px, 1.8vw, 19px);
+      font-weight: 500;
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-thesis {
+      margin-top: 32px;
+      font-size: clamp(17px, 2vw, 22px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.65;
+      max-width: 640px;
+    }
+
+    .hero-sub {
+      margin-top: 10px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      max-width: 590px;
+      line-height: 1.85;
+    }
+
+    .index-table {
+      border-top: 1px solid var(--ink);
+    }
+
+    .index-row {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 14px;
+      align-items: baseline;
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--hairline);
+      text-decoration: none;
+      color: var(--ink);
+      transition: background 0.18s ease, padding-right 0.18s ease;
+    }
+
+    .index-row:hover {
+      background: rgba(17, 17, 19, 0.03);
+      padding-right: 10px;
+    }
+
+    .index-row .idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .index-row .title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .index-row .sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 1px;
+    }
+
+    .index-row .tag {
+      font-family: 'Inter', 'Vazirmatn', sans-serif;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       5. SHARED PROJECT SECTION HEADER
+       ========================================================================== */
+    .project-section {
+      padding: 84px 0;
+      scroll-margin-top: 56px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .project-section.white-bg {
+      background: var(--surface);
+    }
+
+    .project-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: end;
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', 'Vazirmatn', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--section-accent, var(--ink));
+    }
+
+    .project-head h2 {
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .project-head p {
+      margin-top: 10px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      max-width: 720px;
+      line-height: 1.85;
+    }
+
+    .meta-specs {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      font-size: 12px;
+    }
+
+    .meta-spec {
+      border-right: 1px solid var(--hairline);
+      padding-right: 14px;
+    }
+
+    .meta-spec label {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-spec strong {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sub-band {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin: 48px 0 20px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .sub-band:first-of-type {
+      margin-top: 0;
+    }
+
+    .sub-band h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .sub-band span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       6. CASE STUDY 01 — COSMIC-BRUTALIST MULTI-BRAND SCROLLYTELLING SHOWCASE
+       ========================================================================== */
+    .ds-cosmic {
+      position: relative;
+      background-color: #07070A;
+      color: #FFFFFF;
+      scroll-margin-top: 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      overflow-x: clip;
+    }
+
+    .ds-cosmic-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ds-nebula-1 {
+      position: absolute;
+      top: -120px;
+      right: -10%;
+      width: 68vw;
+      height: 68vw;
+      max-width: 960px;
+      max-height: 960px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(30, 27, 75, 0.55) 0%, transparent 70%);
+      filter: blur(110px);
+    }
+
+    .ds-nebula-2 {
+      position: absolute;
+      top: 26%;
+      left: -14%;
+      width: 58vw;
+      height: 58vw;
+      max-width: 820px;
+      max-height: 820px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 7, 100, 0.42) 0%, transparent 70%);
+      filter: blur(120px);
+    }
+
+    .ds-nebula-3 {
+      position: absolute;
+      bottom: 4%;
+      right: 16%;
+      width: 52vw;
+      height: 52vw;
+      max-width: 760px;
+      max-height: 760px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 45, 18, 0.34) 0%, transparent 70%);
+      filter: blur(130px);
+    }
+
+    .ds-cosmic-grain {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.25;
+    }
+
+    .ds-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .ds-card {
+      background: rgba(17, 17, 21, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+    }
+
+    .ds-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: #A5B4FC;
+      margin-bottom: 10px;
+    }
+
+    .ds-h2 {
+      font-size: clamp(28px, 4.2vw, 48px);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+
+    .ds-ch1 {
+      min-height: 110vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 64px 0 56px;
+      gap: 44px;
+    }
+
+    .ds-tools-bar {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ds-tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      direction: ltr;
+    }
+
+    .ds-tool-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .ds-hero-stage {
+      position: relative;
+      padding: 40px 0;
+    }
+
+    .ds-hero-ribbons {
+      position: absolute;
+      inset-inline: -48px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: calc(100% + 96px);
+      height: auto;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    .ds-hero-h1 {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(32px, 5.4vw, 64px);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      max-width: 900px;
+    }
+
+    .ds-hero-desc {
+      position: relative;
+      z-index: 2;
+      margin-top: 24px;
+      max-width: 680px;
+      font-size: clamp(14.5px, 1.5vw, 18px);
+      color: #D4D4D8;
+      line-height: 1.85;
+    }
+
+    .ds-verified-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .ds-vstat {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .ds-vstat .v {
+      font-family: 'Inter', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.1;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .ds-vstat .v.ok { color: #A3E635; }
+    .ds-vstat .l { font-size: 11.5px; font-weight: 700; color: #E4E4E7; margin-top: 4px; }
+    .ds-vstat .s { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #71717A; direction: ltr; text-align: right; margin-top: 2px; }
+
+    .ds-ch2 {
+      padding: 84px 0;
+    }
+
+    .ds-bento-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .ds-span-3 { grid-column: span 3; }
+    .ds-span-2 { grid-column: span 2; }
+    .ds-span-6 { grid-column: span 6; }
+
+    .ds-prob-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .ds-prob-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #71717A;
+      margin-bottom: 4px;
+    }
+
+    .ds-prob-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+    }
+
+    .ds-prob-foot {
+      font-size: 12px;
+      color: #D4D4D8;
+      line-height: 1.8;
+    }
+
+    .ds-prob-foot .arrow {
+      color: #A3E635;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    .ds-well {
+      border-radius: 14px;
+      background: #0A0A0E;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 16px;
+    }
+
+    .ds-fan-row {
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      direction: ltr;
+      overflow: hidden;
+    }
+
+    .ds-fan-card {
+      width: 74px;
+      height: 92px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s ease;
+    }
+
+    .ds-ld-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .ds-ld-mini {
+      height: 46px;
+      border-radius: 6px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ds-dual-app {
+      display: grid;
+      grid-template-columns: 1fr 252px;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .ds-light-win {
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: #09090B;
+      border: 1px solid #E4E4E7;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4);
+    }
+
+    .ds-win-bar {
+      background: #FAFAFA;
+      border-bottom: 1px solid #E4E4E7;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ds-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ds-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .ds-app-body {
+      display: flex;
+      flex: 1;
+    }
+
+    .ds-app-sidebar {
+      width: 162px;
+      background: #FAFAFA;
+      border-left: 1px solid #E4E4E7;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .ds-app-main {
+      flex: 1;
+      padding: 16px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ds-kpi-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .ds-kpi-box {
+      border: 1px solid #E4E4E7;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 10px 12px;
+    }
+
+    .ds-table-wrap {
+      border: 1px solid #E4E4E7;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    .ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 11px;
+    }
+
+    .ds-table th {
+      padding: 8px 11px;
+      font-size: 10px;
+      color: #71717A;
+      font-weight: 600;
+      border-bottom: 1px solid #F4F4F5;
+      background: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .ds-table td {
+      padding: 8px 11px;
+      border-bottom: 1px solid #F4F4F5;
+      color: #18181B;
+      white-space: nowrap;
+    }
+
+    .ds-table tr:last-child td { border-bottom: 0; }
+
+    .ds-pill-st {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .ds-phone {
+      border-radius: 26px;
+      background: #18181B;
+      padding: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .ds-phone-inner {
+      border-radius: 20px;
+      background: #FFFFFF;
+      color: #09090B;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .ds-docs-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .ds-doc-card {
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: #09090B;
+      padding: 18px;
+      border: 1px solid #E4E4E7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .ds-doc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #F4F4F5;
+    }
+
+    .ds-doc-rule {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #065F46;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    .ds-jalali-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px 0;
+      text-align: center;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ds-jday-cell {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ds-jday-cell.mid {
+      background: #E0E7FF;
+      color: #374BB5;
+    }
+
+    .ds-jday {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: #3F3F46;
+    }
+
+    .ds-jday.edge-sq {
+      background: #374BB5;
+      color: #FFFFFF;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    .ds-jday.today::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #4B63D6;
+    }
+
+    .ds-btn-44-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ds-btn-44 {
+      height: 44px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ds-ch3 {
+      position: relative;
+      height: 310vh;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ds-ch3-sticky {
+      position: sticky;
+      top: 52px;
+      height: calc(100vh - 52px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 24px 24px;
+      overflow: hidden;
+    }
+
+    .ds-ch3-aura {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: background 0.45s ease;
+      opacity: 0.52;
+    }
+
+    .ds-orbital-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 470px;
+      aspect-ratio: 1 / 1;
+      max-height: 52vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ds-orbital-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .ds-orbital-cta {
+      padding: 10px 28px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      transition: all 0.3s ease;
+    }
+
+    .ds-orbital-readout {
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #D4D4D8;
+      direction: ltr;
+    }
+
+    .ds-ch4 {
+      position: relative;
+      height: 220vh;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ds-ch4-sticky {
+      position: sticky;
+      top: 52px;
+      min-height: calc(100vh - 52px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px 24px;
+      max-width: 1240px;
+      margin: 0 auto;
+      gap: 22px;
+    }
+
+    .ds-themes-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .ds-kpi-theme {
+      border-radius: 16px;
+      border: 1px solid var(--tr-border);
+      background: var(--tr-surface);
+      color: var(--tr-text);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .ds-kpi-theme-cta {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--tr-accent);
+      color: var(--tr-on-accent);
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .ds-ch5 {
+      padding: 96px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ds-cascade {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      margin-top: 48px;
+    }
+
+    .ds-cascade-wires {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+    }
+
+    .ds-layer-block {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ds-layer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #E4E4E7;
+    }
+
+    .ds-layer-pill.blue {
+      background: rgba(75, 99, 214, 0.18);
+      border-color: rgba(91, 116, 232, 0.42);
+      color: #A5B4FC;
+    }
+
+    .ds-tokens-6 {
+      width: 100%;
+      max-width: 1020px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .ds-tok-swatch-card {
+      padding: 11px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .ds-atoms-6 {
+      width: 100%;
+      max-width: 1020px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      color: #09090B;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4);
+    }
+
+    .ds-atom-cell {
+      background: #FAFAFA;
+      border: 1px solid #F4F4F5;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ds-mols-3 {
+      width: 100%;
+      max-width: 1020px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .ds-orgs-12 {
+      width: 100%;
+      max-width: 1020px;
+      display: grid;
+      grid-template-columns: 3fr 5fr 4fr;
+      gap: 14px;
+    }
+
+    .ds-crm-grid {
+      display: grid;
+      grid-template-columns: 195px 1fr 245px;
+    }
+
+    .ds-ch6 {
+      position: relative;
+      height: 240vh;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ds-ch6-sticky {
+      position: sticky;
+      top: 52px;
+      min-height: calc(100vh - 52px);
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .ds-wf-step {
+      border-radius: 14px;
+      padding: 16px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 15, 19, 0.55);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      opacity: 0.4;
+      transition: all 0.4s ease;
+    }
+
+    .ds-wf-step.passed { opacity: 0.72; }
+    .ds-wf-step.active {
+      opacity: 1;
+      background: rgba(24, 24, 30, 0.96);
+      border-color: var(--wf-color, #4B63D6);
+    }
+
+    .ds-brutalist-stack {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      height: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .ds-concrete-block {
+      position: relative;
+      z-index: 2;
+      height: 104px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #17171B;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .ds-win-pane {
+      width: 30px;
+      height: 52px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #0B0B0E;
+      transition: all 0.45s ease;
+    }
+
+    .ds-ch7 {
+      padding: 96px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ds-aud-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 38px;
+    }
+
+    .ds-ch8 {
+      padding: 84px 0 96px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ds-closing-card {
+      position: relative;
+      padding: 48px 40px;
+      overflow: hidden;
+    }
+
+    .ds-scope-2 {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 40px;
+    }
+
+    .ds-t01-bar {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 0.9fr 1fr 1.15fr;
+      gap: 14px;
+    }
+
+    .ds-t01-box {
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 12px;
+      color: #D4D4D8;
+      line-height: 1.75;
+    }
+
+    .ds-t01-box.invalid { border-top: 2px solid #EF4444; background: rgba(239, 68, 68, 0.07); }
+    .ds-t01-box.ok { border-top: 2px solid #10B981; background: rgba(16, 185, 129, 0.08); }
+    .ds-t01-box.absent { border-top: 2px solid #71717A; }
+
+    /* ==========================================================================
+       7. GALLERY SHOWCASE GRIDS (BORDAR, MAHSA, TESTADY, ARCHIVE)
+       ========================================================================== */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 20% 1fr 22%;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .showcase-grid-single {
+      display: grid;
+      grid-template-columns: 21% 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .notes-rail {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-top: 26px;
+    }
+
+    .rail-note {
+      border-right: 2px solid var(--section-accent, var(--ink));
+      padding: 2px 14px 2px 0;
+    }
+
+    .rail-note.subtle {
+      border-right-color: var(--hairline-strong);
+    }
+
+    .rail-note .idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--section-accent, var(--ink));
+      letter-spacing: 0.05em;
+      direction: ltr;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .rail-note.subtle .idx {
+      color: var(--muted);
+    }
+
+    .rail-note h4 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .rail-note p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .col-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      direction: ltr;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .col-caption .live-tag {
+      color: var(--ok-ink);
+      font-weight: 600;
+    }
+
+    .design-frame {
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+      box-shadow: 0 10px 30px rgba(17, 17, 19, 0.05);
+    }
+
+    .design-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .mobile-bezel {
+      border-radius: 22px;
+      padding: 6px;
+      background: #18181B;
+      box-shadow: 0 14px 36px rgba(17, 17, 19, 0.12);
+    }
+
+    .mobile-bezel-inner {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .mobile-bezel-inner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Clean fallback if an asset is temporarily unavailable */
+    .asset-fallback {
+      min-height: 220px;
+      padding: 28px 20px;
+      background: repeating-linear-gradient(-45deg, #FAFAFA, #FAFAFA 12px, #F4F4F5 12px, #F4F4F5 24px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .asset-fallback strong {
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .asset-fallback code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      padding: 3px 9px;
+      border-radius: 6px;
+      color: var(--ink-secondary);
+      direction: ltr;
+    }
+
+    .evidence-note {
+      margin-top: 28px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px dashed var(--hairline-strong);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.8;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .archive-card {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .archive-card-media {
+      background: var(--surface-subtle);
+      padding: 12px;
+    }
+
+    .archive-card-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid rgba(17, 17, 19, 0.06);
+    }
+
+    .archive-card-cap {
+      padding: 14px 18px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .archive-card-cap strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .archive-card-cap span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       8. CLOSING CONTACT FOOTER
+       ========================================================================== */
+    .contact-section {
+      background: var(--stage-bg);
+      color: var(--stage-ink);
+      padding: 88px 0 64px;
+      scroll-margin-top: 56px;
+    }
+
+    .contact-grid-outer {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .contact-section h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+    }
+
+    .contact-section p {
+      margin-top: 14px;
+      font-size: 14.5px;
+      color: var(--stage-muted);
+      max-width: 560px;
+      line-height: 1.85;
+    }
+
+    .contact-list {
+      border-top: 1px solid var(--stage-border);
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--stage-border);
+    }
+
+    .contact-row label {
+      font-size: 12px;
+      color: var(--stage-muted);
+    }
+
+    .contact-row a,
+    .contact-row span {
+      font-family: 'Inter', 'Vazirmatn', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFFFFF;
+      text-decoration: none;
+      direction: ltr;
+    }
+
+    .contact-row a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .site-footer-bottom {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--stage-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: #71717A;
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .contact-grid-outer,
+      .ds-dual-app,
+      .ds-docs-2x2,
+      .ds-orgs-12,
+      .ds-crm-grid,
+      .ds-ch6-sticky,
+      .ds-aud-3,
+      .ds-scope-2,
+      .ds-t01-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .ds-verified-strip,
+      .ds-themes-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ds-tokens-6,
+      .ds-atoms-6 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .ds-mols-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .ds-span-3,
+      .ds-span-2,
+      .ds-span-6 {
+        grid-column: span 6;
+      }
+
+      .ds-app-body {
+        flex-direction: column;
+      }
+
+      .ds-app-sidebar {
+        width: 100%;
+        border-left: 0;
+        border-bottom: 1px solid #E4E4E7;
+      }
+
+      .ds-ch3,
+      .ds-ch4,
+      .ds-ch6 {
+        height: auto;
+      }
+
+      .ds-ch3-sticky,
+      .ds-ch4-sticky,
+      .ds-ch6-sticky {
+        position: static;
+        height: auto;
+        min-height: auto;
+      }
+
+      .ds-brutalist-stack {
+        display: none;
+      }
+
+      .showcase-grid,
+      .showcase-grid-single,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .notes-rail {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding-top: 0;
+      }
+
+      .rail-note {
+        flex: 1 1 220px;
+      }
+
+      .project-head {
+        grid-template-columns: 1fr;
+      }
+
+      .meta-specs {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container,
+      .site-nav-inner,
+      .ds-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 40px 0 48px;
+      }
+
+      .project-section {
+        padding: 52px 0;
+      }
+
+      .ds-verified-strip,
+      .ds-themes-row,
+      .ds-kpi-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .ds-tokens-6,
+      .ds-atoms-6 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ds-closing-card {
+        padding: 28px 20px;
+      }
+    }
+
+    /* ==========================================================================
+       10. CLEAN PRINT / PDF EXPORT STYLES
+       ========================================================================== */
+    @media print {
+      body {
+        background: #FFFFFF;
+      }
+
+      .no-print,
+      .scroll-progress,
+      .site-nav {
+        display: none !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .project-section,
+      .ds-cosmic {
+        page-break-before: always;
+        break-before: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .notes-rail {
+        position: static;
+      }
+
+      .ds-ch3,
+      .ds-ch4,
+      .ds-ch6 {
+        height: auto !important;
+      }
+
+      .ds-ch3-sticky,
+      .ds-ch4-sticky,
+      .ds-ch6-sticky {
+        position: static !important;
+        height: auto !important;
+        min-height: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- نوار پیشرفت مطالعه -->
+  <div class="scroll-progress no-print" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- ناوبری مینیمال ادیتوریال -->
+  <header class="site-nav no-print">
+    <div class="site-nav-inner">
+      <a href="#top" class="brand-mark" aria-label="علی قدمی — بازگشت به بالا" title="علی قدمی">
+        <svg class="brand-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="لوگوی علی قدمی">
+          <rect width="100" height="100" rx="28" fill="#09090B" />
+          <path
+            d="M20 77L67 26C71.5 21.1 80 23 80 31V69C80 73.5 76.5 77 72 77H60C55 77 52 73.8 52 69V63.5C52 58.2 56.2 55.8 61 58.3L70.6 63.4C72.3 64.3 73.5 63.3 73.5 61.3V37.2C73.5 34.8 72.1 34.8 70.5 36.6L37.5 72.4C35.2 74.9 32.8 77 29.2 77H20Z"
+            fill="#FFFFFF"
+          />
+        </svg>
+      </a>
+
+      <nav class="nav-links" aria-label="بخش‌های پورتفولیو">
+        <a href="#design-system"><span class="num">01</span>دیزاین سیستم</a>
+        <a href="#bordar"><span class="num">02</span>بردار پلاس</a>
+        <a href="#mahsa"><span class="num">03</span>مهسا شمس</a>
+        <a href="#testady"><span class="num">04</span>تستادی</a>
+        <a href="#archive"><span class="num">05</span>آرشیو</a>
+        <a href="#contact">تماس</a>
+      </nav>
+
+      <button type="button" class="pdf-btn" onclick="window.print()">خروجی PDF</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         COVER / HERO — EDITORIAL CATALOG OPENING
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta-bar">
+          <span class="status-pill">در دسترس برای همکاری در طراحی محصول و دیزاین سیستم · Remote</span>
+          <span class="mono">SELECTED WORKS · 2025–2026</span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-name">علی قدمی</h1>
+            <div class="hero-role">Product Designer &amp; Design System Engineer</div>
+            <p class="hero-thesis">
+              «منطق سیستمی یکپارچه، شخصیت مستقل برای هر پروژه.»
+            </p>
+            <p class="hero-sub">
+              مجموعه‌ای از نمونه‌کارهای واقعی و انفرادی در طراحی محصول وب، موبایل و SaaS در کنار معماری یک دیزاین سیستم چندبرندی متغیرمحور — ارائه‌شده به‌صورت شفاف و بدون برش تصاویر.
+            </p>
+          </div>
+
+          <div class="index-table" aria-label="فهرست پروژه‌ها">
+            <a class="index-row" href="#design-system">
+              <span class="idx">01</span>
+              <div>
+                <span class="title">دیزاین سیستم چندبرندی</span>
+                <span class="sub">معماری ۴ لایه توکن، اعتبارسنجی و رکورد T01</span>
+              </div>
+              <span class="tag">Design Systems</span>
+            </a>
+            <a class="index-row" href="#bordar">
+              <span class="idx">02</span>
+              <div>
+                <span class="title">بردار پلاس</span>
+                <span class="sub">وب‌سایت مهندسی و معماری · Desktop + Mobile</span>
+              </div>
+              <span class="tag">English / LTR</span>
+            </a>
+            <a class="index-row" href="#mahsa">
+              <span class="idx">03</span>
+              <div>
+                <span class="title">مهسا شمس</span>
+                <span class="sub">پلتفرم آموزش و کوچینگ تافل · ۴ جریان کامل</span>
+              </div>
+              <span class="tag">EdTech / RTL</span>
+            </a>
+            <a class="index-row" href="#testady">
+              <span class="idx">04</span>
+              <div>
+                <span class="title">تستادی</span>
+                <span class="sub">وب‌سایت B2B/B2C و داشبورد کاربری SaaS</span>
+              </div>
+              <span class="tag">SaaS / Dashboard</span>
+            </a>
+            <a class="index-row" href="#archive">
+              <span class="idx">05</span>
+              <div>
+                <span class="title">کادو سبز و سامان معتضدی</span>
+                <span class="sub">دو پروژهٔ منتخب دیگر در فضاهای متفاوت</span>
+              </div>
+              <span class="tag">Archive</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         01: FLAGSHIP CASE STUDY — COSMIC-BRUTALIST MULTI-BRAND DESIGN SYSTEM
+         ====================================================================== -->
+    <section id="design-system" class="ds-cosmic">
+      <div class="ds-cosmic-bg" aria-hidden="true">
+        <div class="ds-nebula-1"></div>
+        <div class="ds-nebula-2"></div>
+        <div class="ds-nebula-3"></div>
+        <div class="ds-cosmic-grain"></div>
+      </div>
+
+      <!-- فصل ۰۱ — هسته مشترک و ابزارهای آشنا -->
+      <div id="ds-ch1" class="ds-inner ds-ch1">
+        <div class="ds-tools-bar">
+          <div style="font-size:11.5px; color:#A1A1AA; font-weight:600;">
+            ۰۱ · کیس‌استادی شاخص · ساخته‌شده روی ابزارهایی که همین حالا می‌شناسید
+          </div>
+          <div class="ds-tools-row">
+            <span class="ds-tool-pill">Figma Variables</span>
+            <span class="ds-tool-pill">Auto Layout</span>
+            <span class="ds-tool-pill">Components</span>
+            <span class="ds-tool-pill">JSON Tokens</span>
+          </div>
+        </div>
+
+        <div class="ds-hero-stage">
+          <svg viewBox="0 0 1200 340" class="ds-hero-ribbons" aria-hidden="true">
+            <defs>
+              <filter id="dsGlow">
+                <feGaussianBlur stdDeviation="7" result="b" />
+                <feMerge>
+                  <feMergeNode in="b" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path d="M-40,250 C240,110 460,305 760,145 C960,40 1120,175 1260,105" fill="none" stroke="#4B63D6" stroke-width="4" filter="url(#dsGlow)" />
+            <path d="M-40,280 C280,160 500,325 800,185 C990,90 1140,205 1260,140" fill="none" stroke="#FACC15" stroke-width="3" filter="url(#dsGlow)" />
+            <path d="M-40,210 C220,85 440,270 730,105 C940,12 1100,145 1260,75" fill="none" stroke="#D94A38" stroke-width="3" filter="url(#dsGlow)" />
+            <path d="M-40,310 C310,190 540,345 840,210 C1020,115 1160,235 1260,170" fill="none" stroke="#84CC16" stroke-width="2.5" filter="url(#dsGlow)" />
+          </svg>
+
+          <div class="ds-eyebrow">چه مسئله‌ای حل می‌کند؟</div>
+          <h2 class="ds-hero-h1">
+            برای هر برند، دوباره از صفر نسازید.<br />
+            یک هسته مشترک. هویت‌های نامحدود.
+          </h2>
+          <p class="ds-hero-desc">
+            به‌جای ساختن دیزاین کیت جدید برای هر محصول یا برند، یک معماری متغیر و استاندارد بسازید. تنها با تغییر مود متغیرها، رنگ، کنتراست و فضای کل رابط کاربری را بدون دست زدن به کامپوننت‌ها تغییر دهید.
+          </p>
+        </div>
+
+        <div class="ds-verified-strip">
+          <div class="ds-vstat">
+            <div class="v tnum">200</div>
+            <div class="l">متغیر Primitive</div>
+            <div class="s">Physical colors · 50–950</div>
+          </div>
+          <div class="ds-vstat">
+            <div class="v tnum">432</div>
+            <div class="l">متغیر Project Config</div>
+            <div class="s">Light / Dark · 6 projects</div>
+          </div>
+          <div class="ds-vstat">
+            <div class="v tnum">72</div>
+            <div class="l">متغیر Brand Config</div>
+            <div class="s">Projects as modes</div>
+          </div>
+          <div class="ds-vstat">
+            <div class="v tnum">72</div>
+            <div class="l">متغیر Semantic</div>
+            <div class="s">Layer / Bg / Text / Border</div>
+          </div>
+          <div class="ds-vstat">
+            <div class="v ok tnum">0</div>
+            <div class="l">ارجاع شکسته (T01)</div>
+            <div class="s">72 configured · Raha test</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- فصل ۰۲ — ۷ مسئله واقعی ← ۷ راه‌حل سیستمی -->
+      <div id="ds-ch2" class="ds-inner ds-ch2">
+        <div class="ds-eyebrow" style="color:#A1A1AA;">۰۲ / مسئله‌ها و معماری پاسخ</div>
+        <h2 class="ds-h2">چرا دیزاین سیستم‌های معمولی در مقیاس چندبرندی می‌شکنند؟</h2>
+
+        <div class="ds-bento-6">
+          <article class="ds-card ds-prob-card ds-span-3">
+            <div>
+              <div class="ds-prob-num">مسئله ۰۱</div>
+              <h3 class="ds-prob-title">برند جدید یعنی یک کیت از صفر</h3>
+              <div class="ds-well">
+                <div class="ds-fan-row">
+                  <div class="ds-fan-card" style="background:#4B63D6; color:#FFFFFF; transform:rotate(-10deg) translateY(6px);">
+                    <span style="width:26px; height:5px; border-radius:99px; background:rgba(255,255,255,0.65);"></span>
+                    <span style="font-size:9.5px; font-weight:800;">آبی</span>
+                  </div>
+                  <div class="ds-fan-card" style="background:#FACC15; color:#09090B; margin-left:-14px; transform:rotate(-5deg) translateY(2px);">
+                    <span style="width:26px; height:5px; border-radius:99px; background:rgba(9,9,11,0.5);"></span>
+                    <span style="font-size:9.5px; font-weight:800;">زرد</span>
+                  </div>
+                  <div class="ds-fan-card" style="background:#D94A38; color:#FFFFFF; margin-left:-14px; transform:rotate(0deg);">
+                    <span style="width:26px; height:5px; border-radius:99px; background:rgba(255,255,255,0.65);"></span>
+                    <span style="font-size:9.5px; font-weight:800;">قرمز</span>
+                  </div>
+                  <div class="ds-fan-card" style="background:#84CC16; color:#09090B; margin-left:-14px; transform:rotate(5deg) translateY(2px);">
+                    <span style="width:26px; height:5px; border-radius:99px; background:rgba(9,9,11,0.5);"></span>
+                    <span style="font-size:9.5px; font-weight:800;">لیمویی</span>
+                  </div>
+                  <div class="ds-fan-card" style="background:#18181B; color:#FFFFFF; margin-left:-14px; transform:rotate(10deg) translateY(6px);">
+                    <span style="width:26px; height:5px; border-radius:99px; background:rgba(255,255,255,0.65);"></span>
+                    <span style="font-size:9.5px; font-weight:800;">مونو</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="ds-prob-foot">
+              <span class="arrow">←</span>پنج برند روی یک سیستم کامپوننت مشترک. کافی است یک مود برند جدید اضافه کنید و همان کامپوننت‌ها و چیدمان را نگه دارید.
+            </p>
+          </article>
+
+          <article class="ds-card ds-prob-card ds-span-3">
+            <div>
+              <div class="ds-prob-num">مسئله ۰۲</div>
+              <h3 class="ds-prob-title">دارک مود کار را دو برابر می‌کند</h3>
+              <div class="ds-well" style="display:flex; flex-direction:column; gap:8px; justify-content:center; min-height:160px;">
+                <div class="ds-ld-grid">
+                  <div class="ds-ld-mini" style="background:#FFFFFF;"><span style="width:18px; height:4px; background:#D4D4D8; border-radius:4px;"></span><span style="height:10px; background:#4B63D6; border-radius:3px;"></span></div>
+                  <div class="ds-ld-mini" style="background:#FFFFFF;"><span style="width:18px; height:4px; background:#D4D4D8; border-radius:4px;"></span><span style="height:10px; background:#FACC15; border-radius:3px;"></span></div>
+                  <div class="ds-ld-mini" style="background:#FFFFFF;"><span style="width:18px; height:4px; background:#D4D4D8; border-radius:4px;"></span><span style="height:10px; background:#D94A38; border-radius:3px;"></span></div>
+                  <div class="ds-ld-mini" style="background:#FFFFFF;"><span style="width:18px; height:4px; background:#D4D4D8; border-radius:4px;"></span><span style="height:10px; background:#84CC16; border-radius:3px;"></span></div>
+                  <div class="ds-ld-mini" style="background:#FFFFFF;"><span style="width:18px; height:4px; background:#D4D4D8; border-radius:4px;"></span><span style="height:10px; background:#18181B; border-radius:3px;"></span></div>
+                </div>
+                <div class="ds-ld-grid">
+                  <div class="ds-ld-mini" style="background:#13182E; border:1px solid rgba(91,116,232,0.3);"><span style="width:18px; height:4px; background:rgba(255,255,255,0.3); border-radius:4px;"></span><span style="height:10px; background:#5B74E8; border-radius:3px;"></span></div>
+                  <div class="ds-ld-mini" style="background:#1C1A12; border:1px solid rgba(250,204,21,0.3);"><span style="width:18px; height:4px; background:rgba(255,255,255,0.3); border-radius:4px;"></span><span style="height:10px; background:#FACC15; border-radius:3px;"></span></div>
+                  <div class="ds-ld-mini" style="background:#1E1414; border:1px solid rgba(229,90,72,0.3);"><span style="width:18px; height:4px; background:rgba(255,255,255,0.3); border-radius:4px;"></span><span style="height:10px; background:#E55A48; border-radius:3px;"></span></div>
+                  <div class="ds-ld-mini" style="background:#131C13; border:1px solid rgba(132,204,22,0.3);"><span style="width:18px; height:4px; background:rgba(255,255,255,0.3); border-radius:4px;"></span><span style="height:10px; background:#84CC16; border-radius:3px;"></span></div>
+                  <div class="ds-ld-mini" style="background:#151517; border:1px solid rgba(244,244,245,0.2);"><span style="width:18px; height:4px; background:rgba(255,255,255,0.3); border-radius:4px;"></span><span style="height:10px; background:#E4E4E7; border-radius:3px;"></span></div>
+                </div>
+              </div>
+            </div>
+            <p class="ds-prob-foot">
+              <span class="arrow">←</span>یک مجموعه کامپوننت هم در حالت روشن و هم در تیره کار می‌کند. با تغییر مود فریم، رنگ و کنتراست کل صفحه خودکار به‌روز می‌شود.
+            </p>
+          </article>
+
+          <!-- مسئله ۰۳ (تمام‌عرض): پنل واقعی دسکتاپ + موبایل -->
+          <article class="ds-card ds-prob-card ds-span-6">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <span style="font-size:11px; font-weight:700; color:#A5B4FC; background:rgba(75,99,214,0.16); border:1px solid rgba(165,180,252,0.25); padding:3px 10px; border-radius:999px;">
+                  مسئله و راه‌حل · فلوهای واقعی محصول
+                </span>
+                <span class="mono" style="font-size:10px; color:#71717A;">DESKTOP + MOBILE · 100% TOKEN-BOUND UI</span>
+              </div>
+              <h3 class="ds-prob-title" style="font-size:22px;">کیت‌ها در پیش‌نمایش زیبایند، در محصول واقعی شکست می‌خورند</h3>
+
+              <div class="ds-well ds-dual-app">
+                <div class="ds-light-win">
+                  <div class="ds-win-bar">
+                    <div class="ds-dots">
+                      <i style="background:#FB7185;"></i>
+                      <i style="background:#FBBF24;"></i>
+                      <i style="background:#34D399;"></i>
+                      <span style="font-size:11px; font-weight:800; color:#27272A; margin-right:8px;">نوا · پنل مدیریت فروش</span>
+                    </div>
+                    <span class="mono" style="font-size:10px; color:#71717A; background:#FFFFFF; border:1px solid #E4E4E7; padding:2px 8px; border-radius:5px;">panel.nova-system.ir/sales</span>
+                  </div>
+
+                  <div class="ds-app-body">
+                    <aside class="ds-app-sidebar">
+                      <div style="display:flex; flex-direction:column; gap:14px;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                          <div style="width:28px; height:28px; border-radius:7px; background:#4B63D6; color:#FFFFFF; font-weight:900; font-size:12px; display:flex; align-items:center; justify-content:center;">ن</div>
+                          <div>
+                            <div style="font-size:11.5px; font-weight:800;">نوا سیستم</div>
+                            <div style="font-size:9px; color:#71717A;">نسخه سازمانی ۲.۴</div>
+                          </div>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:4px; font-size:11px;">
+                          <div style="padding:7px 9px; border-radius:7px; background:rgba(75,99,214,0.1); color:#374BB5; font-weight:700;">داشبورد</div>
+                          <div style="padding:7px 9px; border-radius:7px; color:#52525B; display:flex; justify-content:space-between;"><span>سفارش‌ها</span><span class="tnum" style="font-size:9px; font-weight:800; background:#E0E7FF; color:#374BB5; padding:1px 6px; border-radius:99px;">۱۲</span></div>
+                          <div style="padding:7px 9px; border-radius:7px; color:#52525B;">مشتریان</div>
+                          <div style="padding:7px 9px; border-radius:7px; color:#52525B;">گزارش مالی</div>
+                          <div style="padding:7px 9px; border-radius:7px; color:#52525B;">تنظیمات برند</div>
+                        </div>
+                      </div>
+                      <div style="display:flex; align-items:center; gap:8px; padding-top:12px; border-top:1px solid #E4E4E7;">
+                        <span style="width:28px; height:28px; border-radius:50%; background:#E0E7FF; color:#374BB5; font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center;">س‌ر</span>
+                        <div>
+                          <div style="font-size:10.5px; font-weight:800;">سارا رضایی</div>
+                          <div style="font-size:9px; color:#71717A;">مدیر محصول</div>
+                        </div>
+                      </div>
+                    </aside>
+
+                    <div class="ds-app-main">
+                      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <div>
+                          <div style="font-size:13.5px; font-weight:900;">نمای کلی فروش · دی ۱۴۰۵</div>
+                          <div style="font-size:10px; color:#71717A;">به‌روزرسانی زنده از سیستم متغیرها</div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                          <span style="font-size:10px; color:#71717A; background:#FAFAFA; border:1px solid #E4E4E7; border-radius:7px; padding:5px 10px;">جستجوی سفارش یا کد پیگیری...</span>
+                          <span style="font-size:10px; font-weight:700; color:#FFFFFF; background:#4B63D6; border-radius:7px; padding:6px 12px;">+ سفارش جدید</span>
+                        </div>
+                      </div>
+
+                      <div class="ds-kpi-3">
+                        <div class="ds-kpi-box">
+                          <div style="display:flex; justify-content:space-between; font-size:10px; color:#71717A;">
+                            <span>درآمد ماهانه</span>
+                            <span dir="ltr" class="tnum" style="color:#065F46; background:#ECFDF5; padding:1px 6px; border-radius:99px; font-weight:700;">+۱۸٫۴٪</span>
+                          </div>
+                          <div class="tnum" style="font-size:15px; font-weight:900; margin-top:4px;">۴۸۲,۵۰۰,۰۰۰ <span style="font-size:10px; color:#71717A; font-weight:600;">ت</span></div>
+                        </div>
+                        <div class="ds-kpi-box">
+                          <div style="display:flex; justify-content:space-between; font-size:10px; color:#71717A;">
+                            <span>سفارش‌های فعال</span>
+                            <span dir="ltr" class="tnum" style="color:#374BB5; background:#EEF2FF; padding:1px 6px; border-radius:99px; font-weight:700;">+۹٫۲٪</span>
+                          </div>
+                          <div class="tnum" style="font-size:15px; font-weight:900; margin-top:4px;">۱,۲۴۸</div>
+                        </div>
+                        <div class="ds-kpi-box">
+                          <div style="display:flex; justify-content:space-between; font-size:10px; color:#71717A;">
+                            <span>نرخ تکمیل تحویل</span>
+                            <span class="tnum" style="color:#92400E; background:#FFFBEB; padding:1px 6px; border-radius:99px; font-weight:700;">۴۲ در انتظار</span>
+                          </div>
+                          <div class="tnum" style="font-size:15px; font-weight:900; margin-top:4px;">۹۶٫۸٪</div>
+                        </div>
+                      </div>
+
+                      <div class="ds-table-wrap">
+                        <table class="ds-table">
+                          <thead>
+                            <tr><th>شناسه</th><th>مشتری</th><th>سرویس / محصول</th><th>مبلغ</th><th>وضعیت</th></tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td class="mono" style="font-size:10px; color:#71717A; text-align:right;">#NV-4092</td>
+                              <td style="font-weight:700;">امیرحسین مرادی</td>
+                              <td style="color:#52525B;">پکیج سازمانی سالانه</td>
+                              <td class="tnum" style="font-weight:700;">۴۸,۰۰۰,۰۰۰ ت</td>
+                              <td><span class="ds-pill-st" style="background:#ECFDF5; color:#065F46; border-color:#A7F3D0;">تکمیل شده</span></td>
+                            </tr>
+                            <tr>
+                              <td class="mono" style="font-size:10px; color:#71717A; text-align:right;">#NV-4091</td>
+                              <td style="font-weight:700;">مهسا کریمی</td>
+                              <td style="color:#52525B;">اشتراک تیمی (۱۵ کاربر)</td>
+                              <td class="tnum" style="font-weight:700;">۱۸,۵۰۰,۰۰۰ ت</td>
+                              <td><span class="ds-pill-st" style="background:#EEF2FF; color:#374BB5; border-color:#C7D2FE;">در حال بررسی</span></td>
+                            </tr>
+                            <tr>
+                              <td class="mono" style="font-size:10px; color:#71717A; text-align:right;">#NV-4090</td>
+                              <td style="font-weight:700;">داده‌پرداز مهر</td>
+                              <td style="color:#52525B;">ماژول گزارش‌ساز پیشرفته</td>
+                              <td class="tnum" style="font-weight:700;">۳۲,۰۰۰,۰۰۰ ت</td>
+                              <td><span class="ds-pill-st" style="background:#FFFBEB; color:#92400E; border-color:#FDE68A;">نیاز به تأیید</span></td>
+                            </tr>
+                            <tr>
+                              <td class="mono" style="font-size:10px; color:#71717A; text-align:right;">#NV-4089</td>
+                              <td style="font-weight:700;">رضا تهرانی</td>
+                              <td style="color:#52525B;">ارتقای فضای ابری</td>
+                              <td class="tnum" style="font-weight:700;">۶,۴۰۰,۰۰۰ ت</td>
+                              <td><span class="ds-pill-st" style="background:#FEF2F2; color:#991B1B; border-color:#FECACA;">نامعتبر / خطا</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ds-phone">
+                  <div class="ds-phone-inner">
+                    <div style="padding:10px 14px 8px; display:flex; justify-content:space-between; align-items:center; font-size:10px; font-weight:700; border-bottom:1px solid #F4F4F5;">
+                      <span class="tnum">۰۹:۴۱</span>
+                      <span style="width:44px; height:10px; border-radius:99px; background:#18181B;"></span>
+                      <span style="font-size:10px; font-weight:800;">نوا</span>
+                    </div>
+                    <div style="padding:12px; display:flex; flex-direction:column; gap:10px; flex:1;">
+                      <div style="border-radius:12px; background:#4B63D6; color:#FFFFFF; padding:12px;">
+                        <div style="display:flex; justify-content:space-between; font-size:9.5px; color:#E0E7FF;">
+                          <span>درآمد ماهانه</span>
+                          <span dir="ltr" class="tnum" style="background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:4px; font-weight:700;">+۱۸٫۴٪</span>
+                        </div>
+                        <div class="tnum" style="font-size:13.5px; font-weight:900; margin-top:4px;">۴۸۲.۵ میلیون تومان</div>
+                        <div style="display:flex; align-items:flex-end; gap:5px; height:32px; margin-top:10px;">
+                          <span style="flex:1; height:38%; background:rgba(255,255,255,0.45); border-radius:3px 3px 0 0;"></span>
+                          <span style="flex:1; height:52%; background:rgba(255,255,255,0.45); border-radius:3px 3px 0 0;"></span>
+                          <span style="flex:1; height:46%; background:rgba(255,255,255,0.45); border-radius:3px 3px 0 0;"></span>
+                          <span style="flex:1; height:70%; background:rgba(255,255,255,0.45); border-radius:3px 3px 0 0;"></span>
+                          <span style="flex:1; height:62%; background:rgba(255,255,255,0.45); border-radius:3px 3px 0 0;"></span>
+                          <span style="flex:1; height:96%; background:#FFFFFF; border-radius:3px 3px 0 0;"></span>
+                        </div>
+                      </div>
+                      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                        <div style="padding:7px; border-radius:8px; background:#18181B; color:#FFFFFF; text-align:center; font-size:10px; font-weight:700;">ثبت سفارش</div>
+                        <div style="padding:7px; border-radius:8px; background:#F4F4F5; color:#27272A; text-align:center; font-size:10px; font-weight:700;">گزارش مالی</div>
+                      </div>
+                      <div style="display:flex; flex-direction:column; gap:6px;">
+                        <div style="border:1px solid #F4F4F5; border-radius:8px; padding:7px 9px; display:flex; justify-content:space-between; align-items:center;">
+                          <div><div style="font-size:10px; font-weight:800;">امیرحسین مرادی</div><div style="font-size:8.5px; color:#059669; font-weight:700;">تکمیل شده</div></div>
+                          <span class="tnum" style="font-size:10px; font-weight:800;">۴۸ م.ت</span>
+                        </div>
+                        <div style="border:1px solid #F4F4F5; border-radius:8px; padding:7px 9px; display:flex; justify-content:space-between; align-items:center;">
+                          <div><div style="font-size:10px; font-weight:800;">مهسا کریمی</div><div style="font-size:8.5px; color:#4B63D6; font-weight:700;">در بررسی</div></div>
+                          <span class="tnum" style="font-size:10px; font-weight:800;">۱۸.۵ م.ت</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="border-top:1px solid #F4F4F5; padding:8px; display:grid; grid-template-columns:repeat(4,1fr); text-align:center; font-size:9px; color:#71717A; font-weight:700;">
+                      <span style="color:#4B63D6;">خانه</span><span>سفارش‌ها</span><span>آمار</span><span>پروفایل</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="ds-prob-foot">
+              <span class="arrow">←</span>فلوهای واقعی دسکتاپ و موبایل نشان می‌دهند که کیت در پیچیدگی‌های روزمره محصول چطور عمل می‌کند؛ فرم‌ها، جداول، ناوبری و وضعیت‌های واقعی کنار هم بدون شکستگی کار می‌کنند.
+            </p>
+          </article>
+
+          <article class="ds-card ds-prob-card ds-span-2">
+            <div>
+              <div class="ds-prob-num">مسئله ۰۴</div>
+              <h3 class="ds-prob-title" style="font-size:16.5px;">دسترس‌پذیری با تغییر تم می‌شکند</h3>
+              <div class="ds-well" style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; align-items:center; gap:6px;"><span style="width:36px; font-size:10px; color:#A1A1AA;">آبی</span><span style="flex:1; height:11px; background:#4B63D6; border-radius:3px;"></span><span style="flex:1; height:11px; background:#13182E; border:1px solid #374BB5; border-radius:3px;"></span><span class="mono" style="font-size:8.5px; color:#A3E635;">AA 7.2:1</span></div>
+                <div style="display:flex; align-items:center; gap:6px;"><span style="width:36px; font-size:10px; color:#A1A1AA;">زرد</span><span style="flex:1; height:11px; background:#FACC15; border-radius:3px;"></span><span style="flex:1; height:11px; background:#1C1A12; border:1px solid #A16207; border-radius:3px;"></span><span class="mono" style="font-size:8.5px; color:#A3E635;">AA 8.4:1</span></div>
+                <div style="display:flex; align-items:center; gap:6px;"><span style="width:36px; font-size:10px; color:#A1A1AA;">قرمز</span><span style="flex:1; height:11px; background:#D94A38; border-radius:3px;"></span><span style="flex:1; height:11px; background:#1E1414; border:1px solid #B91C1C; border-radius:3px;"></span><span class="mono" style="font-size:8.5px; color:#A3E635;">AA 6.9:1</span></div>
+                <div style="display:flex; align-items:center; gap:6px;"><span style="width:36px; font-size:10px; color:#A1A1AA;">لیمویی</span><span style="flex:1; height:11px; background:#84CC16; border-radius:3px;"></span><span style="flex:1; height:11px; background:#131C13; border:1px solid #4D7C0F; border-radius:3px;"></span><span class="mono" style="font-size:8.5px; color:#A3E635;">AA 9.1:1</span></div>
+                <div style="display:flex; align-items:center; gap:6px;"><span style="width:36px; font-size:10px; color:#A1A1AA;">مونو</span><span style="flex:1; height:11px; background:#18181B; border:1px solid #52525B; border-radius:3px;"></span><span style="flex:1; height:11px; background:#E4E4E7; border-radius:3px;"></span><span class="mono" style="font-size:8.5px; color:#A3E635;">AAA 15:1</span></div>
+              </div>
+            </div>
+            <p class="ds-prob-foot"><span class="arrow">←</span>روی هر ۱۰ تم اعتبارسنجی شده؛ کنتراست متن و پس‌زمینه در هر مود قفل می‌ماند.</p>
+          </article>
+
+          <article class="ds-card ds-prob-card ds-span-2">
+            <div>
+              <div class="ds-prob-num">مسئله ۰۵</div>
+              <h3 class="ds-prob-title" style="font-size:16.5px;">دیزاین و کد از هم فاصله می‌گیرند</h3>
+              <div dir="ltr" class="ds-well" style="background:#0B0E17; border-color:rgba(99,102,241,0.22); font-family:'JetBrains Mono',monospace; font-size:10px; color:#D4D4D8; line-height:1.65;">
+                <div style="color:#A5B4FC; font-weight:700; margin-bottom:4px;">// DTCG JSON + CSS</div>
+                <pre style="margin:0; font-family:inherit; color:#A1A1AA;">"bg.brand": {
+  "$type": "color",
+  "$value": "{brand.500}"
+}
+--bg-brand: var(--brand-500);</pre>
+              </div>
+            </div>
+            <p class="ds-prob-foot"><span class="arrow">←</span>خروجی استاندارد <span class="mono" style="font-size:11px; color:#FFFFFF;">DTCG JSON</span> مقادیر و ارجاع‌های واقعی توکن را مستقیم به کد منتقل می‌کند.</p>
+          </article>
+
+          <article class="ds-card ds-prob-card ds-span-2">
+            <div>
+              <div class="ds-prob-num">مسئله ۰۶</div>
+              <h3 class="ds-prob-title" style="font-size:16.5px;">مقادیر ثابت در لایه‌ها پنهان می‌شوند</h3>
+              <div dir="ltr" class="ds-well" style="display:flex; flex-wrap:wrap; gap:7px; align-content:center; min-height:126px;">
+                <span class="mono" style="font-size:10px; padding:4px 9px; border-radius:6px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#E4E4E7;">bg/surface</span>
+                <span class="mono" style="font-size:10px; padding:4px 9px; border-radius:6px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#E4E4E7;">space/16</span>
+                <span class="mono" style="font-size:10px; padding:4px 9px; border-radius:6px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#E4E4E7;">radius/md</span>
+                <span class="mono" style="font-size:10px; padding:4px 9px; border-radius:6px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#E4E4E7;">border/focus</span>
+                <span class="mono" style="font-size:10px; padding:4px 9px; border-radius:6px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#E4E4E7;">elevation/sm</span>
+                <span class="mono" style="font-size:10px; padding:4px 9px; border-radius:6px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#E4E4E7;">text/primary</span>
+              </div>
+            </div>
+            <p class="ds-prob-foot"><span class="arrow">←</span>رنگ، فاصله، شعاع گردی، تایپوگرافی، سایه و وضعیت‌ها همگی به توکن متصل‌اند؛ یکی را تغییر دهید، کل UI همراه می‌شود.</p>
+          </article>
+
+          <!-- مسئله ۰۷ (تمام‌عرض): بورد ۲×۲ مستندات کامپوننت‌ها -->
+          <article class="ds-card ds-prob-card ds-span-6">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <span style="font-size:11px; font-weight:700; color:#BEF264; background:rgba(132,204,22,0.14); border:1px solid rgba(190,242,100,0.25); padding:3px 10px; border-radius:999px;">
+                  مسئله و راه‌حل · راهنمای انتخاب کامپوننت
+                </span>
+                <span class="mono" style="font-size:10px; color:#71717A;">COMPONENT DOCUMENTATION BOARD · REAL STATES &amp; RULES</span>
+              </div>
+              <h3 class="ds-prob-title" style="font-size:22px;">کسی نمی‌داند دقیقاً از کدام کامپوننت استفاده کند</h3>
+
+              <div class="ds-well ds-docs-2x2">
+                <div class="ds-doc-card">
+                  <div>
+                    <div class="ds-doc-head">
+                      <span class="mono" style="font-size:10.5px; font-weight:700; color:#374BB5;">Component: Chart / Bar-Monthly</span>
+                      <span class="mono" style="font-size:9.5px; background:#F4F4F5; color:#52525B; padding:2px 7px; border-radius:5px;">Variant: Compact</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:baseline; margin:12px 0 18px;">
+                      <div>
+                        <div style="font-size:11.5px; font-weight:700; color:#3F3F46;">روند درآمد ۶ ماهه</div>
+                        <div class="tnum" style="font-size:17px; font-weight:900;">۲.۴ میلیارد تومان</div>
+                      </div>
+                      <span style="font-size:10px; font-weight:700; color:#065F46; background:#ECFDF5; padding:2px 8px; border-radius:99px;">+۲۴٪ رشد</span>
+                    </div>
+                    <div style="padding-top:26px;">
+                      <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:10px; align-items:end; height:104px; border-bottom:1px solid #E4E4E7; padding-bottom:6px;">
+                        <div style="height:48%; background:#E0E7FF; border-radius:6px 6px 0 0;"></div>
+                        <div style="height:64%; background:#E0E7FF; border-radius:6px 6px 0 0;"></div>
+                        <div style="height:56%; background:#E0E7FF; border-radius:6px 6px 0 0;"></div>
+                        <div style="position:relative; height:94%; background:#4B63D6; border-radius:6px 6px 0 0; box-shadow:0 8px 18px rgba(75,99,214,0.3);">
+                          <span class="tnum" style="position:absolute; top:-26px; left:50%; transform:translateX(-50%); white-space:nowrap; background:#18181B; color:#FFFFFF; font-size:9px; font-weight:700; padding:2px 7px; border-radius:5px;">۵۴۰ میلیون تومان</span>
+                        </div>
+                        <div style="height:72%; background:#E0E7FF; border-radius:6px 6px 0 0;"></div>
+                        <div style="height:80%; background:#E0E7FF; border-radius:6px 6px 0 0;"></div>
+                      </div>
+                      <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:10px; text-align:center; font-size:10px; color:#71717A; margin-top:6px;">
+                        <span>مهر</span><span>آبان</span><span>آذر</span><span style="font-weight:800; color:#374BB5;">دی</span><span>بهمن</span><span>اسفند</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ds-doc-rule">✓ کاربرد: مقایسه روندهای زمانی تا ۷ بازه</div>
+                </div>
+
+                <div class="ds-doc-card">
+                  <div>
+                    <div class="ds-doc-head">
+                      <span class="mono" style="font-size:10.5px; font-weight:700; color:#374BB5;">Component: Input / TextField</span>
+                      <span class="mono" style="font-size:9.5px; background:#F4F4F5; color:#52525B; padding:2px 7px; border-radius:5px;">States: Focus · Error</span>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:14px; margin-top:14px;">
+                      <div>
+                        <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:5px;">
+                          <strong>ایمیل سازمانی</strong>
+                          <span style="font-size:10px; font-weight:700; color:#065F46; background:#ECFDF5; padding:1px 8px; border-radius:99px;">✓ معتبر</span>
+                        </div>
+                        <div dir="ltr" style="border:2px solid #4B63D6; box-shadow:0 0 0 4px rgba(75,99,214,0.14); border-radius:8px; padding:8px 11px; display:flex; justify-content:space-between; align-items:center; font-family:'JetBrains Mono',monospace; font-size:11.5px;">
+                          <span>ali.ghadami@nova.ir</span>
+                          <span style="font-size:9.5px; color:#4B63D6; font-weight:700;">border/focus</span>
+                        </div>
+                      </div>
+                      <div>
+                        <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:5px;">
+                          <strong>کد ملی نماینده</strong>
+                          <span class="mono" style="font-size:9.5px; color:#DC2626;">status/invalid</span>
+                        </div>
+                        <div style="border:2px solid #EF4444; background:rgba(254,242,242,0.55); border-radius:8px; padding:8px 11px; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+                          <span class="tnum" style="font-weight:700;">۰۰۱۲۳۴</span>
+                          <span style="color:#DC2626; font-weight:900;">!</span>
+                        </div>
+                        <div style="font-size:10px; font-weight:700; color:#DC2626; margin-top:4px;">کد ملی باید دقیقاً ۱۰ رقم باشد</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ds-doc-rule">✓ کاربرد: بازخورد آنی خطا زیر فیلد، نه در Toast</div>
+                </div>
+
+                <div class="ds-doc-card">
+                  <div>
+                    <div class="ds-doc-head">
+                      <span class="mono" style="font-size:10.5px; font-weight:700; color:#374BB5;">Component: Calendar / Jalali-Month</span>
+                      <span class="mono" style="font-size:9.5px; background:#F4F4F5; color:#52525B; padding:2px 7px; border-radius:5px;">Mode: Range</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0 12px;">
+                      <span style="padding:2px 8px; border:1px solid #E4E4E7; border-radius:6px; color:#71717A; font-size:11px;">›</span>
+                      <strong style="font-size:12.5px;">دی ۱۴۰۵</strong>
+                      <span style="padding:2px 8px; border:1px solid #E4E4E7; border-radius:6px; color:#71717A; font-size:11px;">‹</span>
+                    </div>
+                    <div class="ds-jalali-grid">
+                      <div class="ds-jday-cell"><span class="ds-jday">۱</span></div><div class="ds-jday-cell"><span class="ds-jday">۲</span></div><div class="ds-jday-cell"><span class="ds-jday">۳</span></div><div class="ds-jday-cell"><span class="ds-jday">۴</span></div><div class="ds-jday-cell"><span class="ds-jday">۵</span></div><div class="ds-jday-cell"><span class="ds-jday">۶</span></div><div class="ds-jday-cell"><span class="ds-jday">۷</span></div>
+                      <div class="ds-jday-cell"><span class="ds-jday edge-sq">۸</span></div><div class="ds-jday-cell mid"><span class="ds-jday" style="color:#374BB5;">۹</span></div><div class="ds-jday-cell mid"><span class="ds-jday" style="color:#374BB5;">۱۰</span></div><div class="ds-jday-cell mid"><span class="ds-jday" style="color:#374BB5;">۱۱</span></div><div class="ds-jday-cell"><span class="ds-jday edge-sq">۱۲</span></div><div class="ds-jday-cell"><span class="ds-jday">۱۳</span></div><div class="ds-jday-cell"><span class="ds-jday">۱۴</span></div>
+                      <div class="ds-jday-cell"><span class="ds-jday today">۱۵</span></div><div class="ds-jday-cell"><span class="ds-jday">۱۶</span></div><div class="ds-jday-cell"><span class="ds-jday">۱۷</span></div><div class="ds-jday-cell"><span class="ds-jday">۱۸</span></div><div class="ds-jday-cell"><span class="ds-jday">۱۹</span></div><div class="ds-jday-cell"><span class="ds-jday">۲۰</span></div><div class="ds-jday-cell"><span class="ds-jday">۲۱</span></div>
+                      <div class="ds-jday-cell"><span class="ds-jday">۲۲</span></div><div class="ds-jday-cell"><span class="ds-jday">۲۳</span></div><div class="ds-jday-cell"><span class="ds-jday">۲۴</span></div><div class="ds-jday-cell"><span class="ds-jday">۲۵</span></div><div class="ds-jday-cell"><span class="ds-jday">۲۶</span></div><div class="ds-jday-cell"><span class="ds-jday">۲۷</span></div><div class="ds-jday-cell"><span class="ds-jday">۲۸</span></div>
+                    </div>
+                  </div>
+                  <div class="tnum" style="font-size:10.5px; font-weight:700; color:#374BB5; background:#EEF2FF; border:1px solid #C7D2FE; border-radius:8px; padding:6px 10px;">
+                    بازه انتخابی: ۸ تا ۱۲ دی ۱۴۰۵ (۵ روز)
+                  </div>
+                </div>
+
+                <div class="ds-doc-card">
+                  <div>
+                    <div class="ds-doc-head">
+                      <span class="mono" style="font-size:10.5px; font-weight:700; color:#374BB5;">Component: Button &amp; Badge</span>
+                      <span class="mono" style="font-size:9.5px; background:#F4F4F5; color:#52525B; padding:2px 7px; border-radius:5px;">Semantic-Set</span>
+                    </div>
+                    <div class="ds-btn-44-grid" style="margin-top:12px;">
+                      <div>
+                        <div class="ds-btn-44" style="background:#4B63D6; color:#FFFFFF;">تأیید و ذخیره</div>
+                        <div class="mono" style="font-size:8.5px; color:#71717A; display:block; text-align:center; margin-top:3px;">action/primary</div>
+                      </div>
+                      <div>
+                        <div class="ds-btn-44" style="background:#FFFFFF; color:#18181B; border:1px solid #D4D4D8;">ذخیره پیش‌نویس</div>
+                        <div class="mono" style="font-size:8.5px; color:#71717A; display:block; text-align:center; margin-top:3px;">border/default</div>
+                      </div>
+                      <div>
+                        <div class="ds-btn-44" style="background:#F4F4F5; color:#3F3F46;">انصراف</div>
+                        <div class="mono" style="font-size:8.5px; color:#71717A; display:block; text-align:center; margin-top:3px;">action/ghost</div>
+                      </div>
+                      <div>
+                        <div class="ds-btn-44" style="background:#DC2626; color:#FFFFFF;">حذف مورد</div>
+                        <div class="mono" style="font-size:8.5px; color:#71717A; display:block; text-align:center; margin-top:3px;">status/danger</div>
+                      </div>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:14px;">
+                      <span class="ds-pill-st" style="background:#ECFDF5; color:#065F46; border-color:#A7F3D0;">فعال و متصل</span>
+                      <span class="ds-pill-st" style="background:#FFFBEB; color:#92400E; border-color:#FDE68A;">در انتظار بررسی</span>
+                      <span class="ds-pill-st" style="background:#F4F4F5; color:#52525B; border-color:#E4E4E7;">غایب (ABSENT)</span>
+                      <span class="ds-pill-st" style="background:#FEF2F2; color:#991B1B; border-color:#FECACA;">نامعتبر (INVALID)</span>
+                    </div>
+                  </div>
+                  <div class="ds-doc-rule">✓ قاعده: حداکثر ۱ دکمه Primary در هر کارت یا مودال</div>
+                </div>
+              </div>
+            </div>
+            <p class="ds-prob-foot">
+              <span class="arrow">←</span>نام‌گذاری شفاف، وضعیت‌های واقعی و قواعد کاربرد به هر طراح و توسعه‌دهنده کمک می‌کند بدون حدس و خطا، دقیقاً قطعه درست را انتخاب کند.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- فصل ۰۳ — صحنه مرکزی چسبان: معماری مداری ۳ لایه توکن -->
+      <div id="ds-ch3" class="ds-ch3">
+        <div class="ds-ch3-sticky">
+          <div id="ds-ch3-aura" class="ds-ch3-aura" aria-hidden="true"></div>
+
+          <div style="position:relative; z-index:2; text-align:center; max-width:640px;">
+            <div class="ds-eyebrow" style="color:#A1A1AA;">۰۳ / معماری ۳ لایه توکن</div>
+            <h2 class="ds-h2">برند جدید. همان کامپوننت‌ها</h2>
+            <p style="font-size:13.5px; color:#D4D4D8; margin-top:6px;">
+              برند را انتخاب کن. حالت روشن یا تیره را تغییر بده. توکن‌های معنایی تغییر را از میان همان کامپوننت‌ها عبور می‌دهند.
+            </p>
+          </div>
+
+          <div class="ds-orbital-stage">
+            <svg viewBox="0 0 520 520" style="width:100%; height:100%; overflow:visible;">
+              <circle cx="260" cy="260" r="235" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 5" />
+              <text x="260" y="18" text-anchor="middle" fill="#71717A" font-size="10" font-family="JetBrains Mono, monospace">Primitives · ۱۶۴</text>
+
+              <circle cx="260" cy="260" r="172" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+              <text x="260" y="80" text-anchor="middle" fill="#A1A1AA" font-size="10" font-family="JetBrains Mono, monospace">Brand · ۵۷ · ۵ مود</text>
+
+              <circle id="ds-inner-orbit" cx="260" cy="260" r="108" fill="none" stroke="#5B74E8" stroke-width="1.6" stroke-opacity="0.8" />
+              <text x="260" y="382" text-anchor="middle" fill="#A1A1AA" font-size="9.5" font-family="JetBrains Mono, monospace">Semantic · ۱۲۷ · روشن / تیره</text>
+
+              <line id="ds-orbit-beam" x1="361" y1="121" x2="260" y2="260" stroke="#5B74E8" stroke-width="2.5" stroke-opacity="0.85" />
+              <circle id="ds-orbit-node-in" cx="323" cy="173" r="6" fill="#5B74E8" />
+
+              <g id="ds-orbit-brands"></g>
+
+              <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="#E4E4E7" text-anchor="middle">
+                <rect x="308" y="188" width="80" height="20" rx="10" fill="#121216" stroke="rgba(255,255,255,0.18)" />
+                <text x="348" y="201">bg/brand</text>
+                <rect x="318" y="296" width="84" height="20" rx="10" fill="#121216" stroke="rgba(255,255,255,0.18)" />
+                <text x="360" y="309">text/on-accent</text>
+                <rect x="131" y="312" width="82" height="20" rx="10" fill="#121216" stroke="rgba(255,255,255,0.18)" />
+                <text x="172" y="325">border/focus</text>
+                <rect x="122" y="204" width="80" height="20" rx="10" fill="#121216" stroke="rgba(255,255,255,0.18)" />
+                <text x="162" y="217">bg/primary</text>
+              </g>
+            </svg>
+
+            <div class="ds-orbital-center">
+              <div id="ds-orbital-cta" class="ds-orbital-cta" style="background:#5B74E8; color:#FFFFFF;">شروع کنید</div>
+              <div id="ds-orbital-readout" class="ds-orbital-readout">BLUE → #5B74E8</div>
+            </div>
+          </div>
+
+          <p style="position:relative; z-index:2; text-align:center; font-size:12.5px; color:#D4D4D8; max-width:740px; line-height:1.8;">
+            <span class="mono" style="color:#FFFFFF; font-weight:700;">Primitives ۱۶۴</span> ·
+            <span class="mono" style="color:#FFFFFF; font-weight:700;">Brand ۵۷</span> (۵ مود) ·
+            <span class="mono" style="color:#FFFFFF; font-weight:700;">Semantic ۱۲۷</span> (روشن / تیره) ·
+            <span class="mono" style="color:#FFFFFF; font-weight:700;">Dimension ۴۶</span> ·
+            <span class="mono" style="color:#FFFFFF; font-weight:700;">Typography ۳۵</span><br />
+            <span style="color:#A1A1AA;">کامپوننت‌ها فقط به <span class="mono" style="color:#E4E4E7;">Semantic</span>، <span class="mono" style="color:#E4E4E7;">Dimension</span> و استایل‌ها متصل می‌شوند.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- فصل ۰۴ — ماتریس ۱۰ تم آماده -->
+      <div id="ds-ch4" class="ds-ch4">
+        <div class="ds-ch4-sticky">
+          <div style="text-align:center;">
+            <div class="ds-eyebrow" style="color:#A1A1AA;">۰۴ / ۱۰ تم آماده (۵ برند × روشن و تیره)</div>
+            <h2 class="ds-h2">یک کامپوننت واحد، ده هویت مستقل</h2>
+          </div>
+          <div id="ds-light-row" class="ds-themes-row"></div>
+          <div id="ds-dark-row" class="ds-themes-row"></div>
+        </div>
+      </div>
+
+      <!-- فصل ۰۵ — از اتم تا صفحه کامل (تم آبی برند #4B63D6) -->
+      <div id="ds-ch5" class="ds-inner ds-ch5">
+        <div style="text-align:center; max-width:680px; margin:0 auto;">
+          <div class="ds-eyebrow">۰۵ / معماری اتمیک · زنجیره زنده دیزاین کیت</div>
+          <h2 class="ds-h2">از اتم تا صفحه کامل</h2>
+          <p style="font-size:14px; color:#A1A1AA; margin-top:10px; line-height:1.85;">
+            هر پیکسل از صفحه نهایی مستقیماً از توکن‌های پایه تا اتم‌ها، مولکول‌ها و ارگانیسم‌ها ساخته شده است؛ تغییر در لایه اول، به‌صورت آنی تا کامل‌ترین صفحه محصول جریان می‌یابد.
+          </p>
+        </div>
+
+        <div class="ds-cascade">
+          <svg viewBox="0 0 1000 1100" preserveAspectRatio="none" class="ds-cascade-wires" aria-hidden="true">
+            <path class="ds-wire-path" d="M 160 20 C 160 180, 240 240, 240 420 C 240 620, 160 720, 280 1060" fill="none" stroke="#5B74E8" stroke-width="1.8" stroke-dasharray="1300" stroke-dashoffset="1300" />
+            <path class="ds-wire-path" d="M 500 20 C 500 280, 500 540, 500 1060" fill="none" stroke="#5B74E8" stroke-width="1.8" stroke-dasharray="1300" stroke-dashoffset="1300" />
+            <path class="ds-wire-path" d="M 840 20 C 840 180, 760 240, 760 440 C 760 640, 820 740, 720 1060" fill="none" stroke="#5B74E8" stroke-width="1.8" stroke-dasharray="1300" stroke-dashoffset="1300" />
+          </svg>
+
+          <!-- لایه ۰۱ -->
+          <div class="ds-layer-block">
+            <div class="ds-layer-pill blue"><span>لایه ۰۱ — متغیرها و توکن‌ها</span><span class="mono" style="font-size:10px;">TOKENS</span></div>
+            <div class="ds-tokens-6">
+              <div class="ds-card ds-tok-swatch-card"><span style="width:26px; height:26px; border-radius:7px; background:#4B63D6; border:1px solid rgba(255,255,255,0.2); flex-shrink:0;"></span><div dir="ltr"><div class="mono" style="font-size:10px; font-weight:700;">bg/brand</div><div class="mono" style="font-size:9px; color:#A1A1AA;">#4B63D6</div></div></div>
+              <div class="ds-card ds-tok-swatch-card"><span style="width:26px; height:26px; border-radius:7px; background:#FFFFFF; border:1px solid rgba(255,255,255,0.2); flex-shrink:0;"></span><div dir="ltr"><div class="mono" style="font-size:10px; font-weight:700;">surface/card</div><div class="mono" style="font-size:9px; color:#A1A1AA;">#FFFFFF</div></div></div>
+              <div class="ds-card ds-tok-swatch-card"><span style="width:26px; height:26px; border-radius:7px; background:#09090B; border:1px solid rgba(255,255,255,0.25); flex-shrink:0;"></span><div dir="ltr"><div class="mono" style="font-size:10px; font-weight:700;">text/primary</div><div class="mono" style="font-size:9px; color:#A1A1AA;">#09090B</div></div></div>
+              <div class="ds-card ds-tok-swatch-card"><span style="width:26px; height:26px; border-radius:7px; background:#5B74E8; border:1px solid rgba(255,255,255,0.2); flex-shrink:0;"></span><div dir="ltr"><div class="mono" style="font-size:10px; font-weight:700;">border/focus</div><div class="mono" style="font-size:9px; color:#A1A1AA;">#5B74E8</div></div></div>
+              <div class="ds-card ds-tok-swatch-card"><span style="width:26px; height:26px; border-radius:7px; background:rgba(75,99,214,0.2); border-top:2px solid #5B74E8; border-right:2px solid #5B74E8; flex-shrink:0;"></span><div dir="ltr"><div class="mono" style="font-size:10px; font-weight:700;">radius/md</div><div class="mono" style="font-size:9px; color:#A1A1AA;">12px</div></div></div>
+              <div class="ds-card ds-tok-swatch-card"><span style="width:26px; height:26px; border-radius:7px; background:rgba(75,99,214,0.16); border:1px solid rgba(91,116,232,0.4); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><span style="width:14px; height:5px; background:#5B74E8; border-radius:2px;"></span></span><div dir="ltr"><div class="mono" style="font-size:10px; font-weight:700;">space/16</div><div class="mono" style="font-size:9px; color:#A1A1AA;">16px</div></div></div>
+            </div>
+          </div>
+
+          <!-- لایه ۰۲ -->
+          <div class="ds-layer-block">
+            <div class="ds-layer-pill"><span>لایه ۰۲ — اتم‌های پایه</span><span class="mono" style="font-size:10px; color:#A1A1AA;">ATOMS</span></div>
+            <div class="ds-atoms-6">
+              <div class="ds-atom-cell">
+                <div class="ds-btn-44" style="width:100%; background:#4B63D6; color:#FFFFFF;">+ معامله جدید</div>
+                <span class="mono" style="font-size:9px; color:#71717A;">Button / Primary</span>
+              </div>
+              <div class="ds-atom-cell">
+                <div class="ds-btn-44" style="width:100%; background:#FFFFFF; border:1px solid #D4D4D8; color:#27272A;">خروجی اکسل</div>
+                <span class="mono" style="font-size:9px; color:#71717A;">Button / Outline</span>
+              </div>
+              <div class="ds-atom-cell">
+                <div style="height:44px; display:flex; align-items:center;"><span style="padding:4px 12px; border-radius:99px; background:#EEF2FF; color:#374BB5; border:1px solid #C7D2FE; font-size:11px; font-weight:700;">● تأییدشده</span></div>
+                <span class="mono" style="font-size:9px; color:#71717A;">Badge / Brand</span>
+              </div>
+              <div class="ds-atom-cell">
+                <div style="height:44px; display:flex; align-items:center; gap:10px;">
+                  <span style="width:20px; height:20px; border-radius:5px; background:#4B63D6; color:#FFFFFF; font-size:11px; font-weight:900; display:flex; align-items:center; justify-content:center;">✓</span>
+                  <span style="width:38px; height:20px; border-radius:99px; background:#4B63D6; padding:2px; display:flex; align-items:center;"><span style="width:16px; height:16px; border-radius:50%; background:#FFFFFF;"></span></span>
+                </div>
+                <span class="mono" style="font-size:9px; color:#71717A;">Checkbox · Switch</span>
+              </div>
+              <div class="ds-atom-cell">
+                <div style="height:44px; display:flex; align-items:center;">
+                  <span style="position:relative; width:36px; height:36px; border-radius:50%; background:#E0E7FF; color:#374BB5; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px rgba(75,99,214,0.35);">ن‌ش<i style="position:absolute; bottom:-1px; left:-1px; width:10px; height:10px; border-radius:50%; background:#4B63D6; border:2px solid #FFFFFF;"></i></span>
+                </div>
+                <span class="mono" style="font-size:9px; color:#71717A;">Avatar / Online</span>
+              </div>
+              <div class="ds-atom-cell">
+                <div style="height:44px; display:flex; align-items:center;">
+                  <span style="position:relative; width:36px; height:36px; border-radius:8px; background:#FFFFFF; border:1px solid #E4E4E7; display:flex; align-items:center; justify-content:center; font-size:14px;">🔔<i class="tnum" style="position:absolute; top:-5px; left:-5px; width:16px; height:16px; border-radius:50%; background:#4B63D6; color:#FFFFFF; font-size:9px; font-style:normal; font-weight:800; display:flex; align-items:center; justify-content:center;">۴</i></span>
+                </div>
+                <span class="mono" style="font-size:9px; color:#71717A;">IconBtn / Counter</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- لایه ۰۳ -->
+          <div class="ds-layer-block">
+            <div class="ds-layer-pill"><span>لایه ۰۳ — مولکول‌های ترکیبی</span><span class="mono" style="font-size:10px; color:#A1A1AA;">MOLECULES</span></div>
+            <div class="ds-mols-3">
+              <div class="ds-doc-card" style="padding:14px;">
+                <div style="display:flex; justify-content:space-between; font-size:10px; color:#71717A;"><strong>جستجوی ترکیبی</strong><span class="mono" style="font-size:9px;">SearchBar</span></div>
+                <div style="display:flex; justify-content:space-between; align-items:center; border:2px solid #4B63D6; box-shadow:0 0 0 3px rgba(75,99,214,0.14); border-radius:9px; padding:8px 11px; background:#FAFAFA;">
+                  <span style="font-size:11.5px; font-weight:600;">گروه مالی سپهر</span>
+                  <span class="mono" style="font-size:10px; background:#FFFFFF; border:1px solid #E4E4E7; padding:1px 6px; border-radius:4px; color:#71717A;">⌘K</span>
+                </div>
+              </div>
+              <div class="ds-doc-card" style="padding:14px;">
+                <div style="display:flex; justify-content:space-between; font-size:10px; color:#71717A;"><strong>فیلتر وضعیت معاملات</strong><span class="mono" style="font-size:9px;">Segmented</span></div>
+                <div style="background:#F4F4F5; padding:4px; border-radius:9px; display:grid; grid-template-columns:repeat(3,1fr); gap:4px; text-align:center; font-size:11px; font-weight:700;">
+                  <span style="background:#FFFFFF; padding:6px; border-radius:7px; color:#09090B; box-shadow:0 1px 3px rgba(0,0,0,0.08);">همه <b class="tnum" style="color:#374BB5; font-size:9.5px;">۲۴</b></span>
+                  <span style="padding:6px; color:#71717A;">تأیید ۱۴</span>
+                  <span style="padding:6px; color:#71717A;">بررسی ۷</span>
+                </div>
+              </div>
+              <div class="ds-doc-card" style="padding:14px;">
+                <div style="display:flex; justify-content:space-between; font-size:10px; color:#71717A;"><strong>ناوبری صفحات جدول</strong><span class="mono" style="font-size:9px;">Pagination</span></div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding-top:4px;">
+                  <span class="tnum" style="font-size:10.5px; color:#71717A;">۱ تا ۵ از ۲۴</span>
+                  <div class="tnum" style="display:flex; gap:4px; font-size:11px; font-weight:700;">
+                    <span style="width:28px; height:28px; border-radius:6px; background:#4B63D6; color:#FFFFFF; display:flex; align-items:center; justify-content:center;">۱</span>
+                    <span style="width:28px; height:28px; border-radius:6px; border:1px solid #E4E4E7; display:flex; align-items:center; justify-content:center;">۲</span>
+                    <span style="width:28px; height:28px; border-radius:6px; border:1px solid #E4E4E7; display:flex; align-items:center; justify-content:center;">۳</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- لایه ۰۴ -->
+          <div class="ds-layer-block">
+            <div class="ds-layer-pill"><span>لایه ۰۴ — ارگانیسم‌های عملیاتی</span><span class="mono" style="font-size:10px; color:#A1A1AA;">ORGANISMS</span></div>
+            <div class="ds-orgs-12">
+              <div class="ds-doc-card" style="padding:15px;">
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <div style="display:flex; align-items:center; gap:8px; padding-bottom:8px; border-bottom:1px solid #F4F4F5;">
+                    <span style="width:26px; height:26px; border-radius:7px; background:#4B63D6; color:#FFFFFF; font-weight:900; font-size:11px; display:flex; align-items:center; justify-content:center;">م</span>
+                    <div><div style="font-size:11.5px; font-weight:800;">مهر سی‌آرام</div><div style="font-size:9px; color:#71717A;">پنل فروش سازمانی</div></div>
+                  </div>
+                  <div style="padding:7px 9px; border-radius:7px; background:#EEF2FF; color:#374BB5; font-size:11px; font-weight:700; display:flex; justify-content:space-between;"><span>پایپ‌لاین فروش</span><span class="tnum" style="background:#4B63D6; color:#FFFFFF; padding:0 6px; border-radius:99px; font-size:9px;">۲۴</span></div>
+                  <div style="padding:5px 9px; font-size:11px; color:#52525B;">شرکت‌ها و مشتریان</div>
+                  <div style="padding:5px 9px; font-size:11px; color:#52525B;">پیش‌فاکتورها و تسویه</div>
+                </div>
+                <span class="mono" style="font-size:9px; color:#A1A1AA;">Organism / Sidebar-Nav</span>
+              </div>
+
+              <div class="ds-doc-card" style="padding:16px;">
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div style="font-size:10px; color:#71717A;">فروش سازمانی / <strong style="color:#18181B;">فصل چهارم ۱۴۰۵</strong></div>
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div><div style="font-size:14.5px; font-weight:900;">مدیریت معاملات فعال</div><div style="font-size:10.5px; color:#71717A;">پیگیری قراردادهای B2B و نرخ تبدیل تیم</div></div>
+                    <div style="display:flex;"><span style="width:26px; height:26px; border-radius:50%; background:#E0E7FF; color:#1E3A8A; border:2px solid #FFFFFF; font-size:9px; font-weight:800; display:flex; align-items:center; justify-content:center;">ن‌ش</span><span style="width:26px; height:26px; border-radius:50%; background:#DBEAFE; color:#1E3A8A; border:2px solid #FFFFFF; margin-right:-7px; font-size:9px; font-weight:800; display:flex; align-items:center; justify-content:center;">ع‌ن</span><span class="tnum" style="width:26px; height:26px; border-radius:50%; background:#F4F4F5; color:#52525B; border:2px solid #FFFFFF; margin-right:-7px; font-size:9px; font-weight:800; display:flex; align-items:center; justify-content:center;">+۶</span></div>
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    <span style="font-size:10px; background:#FAFAFA; border:1px solid #E4E4E7; padding:5px 9px; border-radius:7px;">۱ دی تا ۲۹ اسفند ۱۴۰۵</span>
+                    <span style="font-size:10px; background:#FAFAFA; border:1px solid #E4E4E7; padding:5px 9px; border-radius:7px;">فیلتر پیشرفته (۲)</span>
+                    <span style="font-size:10px; background:#4B63D6; color:#FFFFFF; font-weight:700; padding:5px 11px; border-radius:7px;">+ ثبت معامله</span>
+                  </div>
+                </div>
+                <span class="mono" style="font-size:9px; color:#A1A1AA;">Organism / Command-Header</span>
+              </div>
+
+              <div class="ds-doc-card" style="padding:16px;">
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:#52525B;">
+                    <span>درآمد قطعی فصل چهارم</span>
+                    <span dir="ltr" class="tnum" style="background:#E0E7FF; color:#374BB5; padding:1px 7px; border-radius:99px; font-size:9.5px;">+۲۲٫۴٪</span>
+                  </div>
+                  <div class="tnum" style="font-size:19px; font-weight:900;">۱,۸۴۰,۵۰۰,۰۰۰ <span style="font-size:10.5px; color:#71717A; font-weight:700;">تومان</span></div>
+                  <div style="height:7px; border-radius:99px; background:#F4F4F5; overflow:hidden;"><span style="display:block; width:82%; height:100%; background:#4B63D6;"></span></div>
+                  <div style="display:flex; justify-content:space-between; font-size:10px; color:#71717A;"><span>هدف ۲.۲۵ میلیارد</span><strong class="tnum" style="color:#374BB5;">۸۲٪</strong></div>
+                </div>
+                <span class="mono" style="font-size:9px; color:#A1A1AA;">Organism / Revenue-Target</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- لایه ۰۵ -->
+          <div class="ds-layer-block">
+            <div class="ds-layer-pill blue"><span>لایه ۰۵ — صفحه کامل محصول (تم آبی / روشن)</span><span class="mono" style="font-size:10px;">COMPLETE PAGE</span></div>
+            <div class="ds-light-win" style="width:100%; border:2px solid rgba(75,99,214,0.55);">
+              <div class="ds-win-bar">
+                <div class="ds-dots">
+                  <i style="background:#FB7185;"></i><i style="background:#FBBF24;"></i><i style="background:#34D399;"></i>
+                  <span style="font-size:11.5px; font-weight:800; margin-right:8px;">مهر سی‌آرام · داشبورد مدیریت معاملات</span>
+                </div>
+                <span style="font-size:10px; font-weight:700; background:#E0E7FF; color:#374BB5; padding:2px 9px; border-radius:99px;">تم فعال: آبی · روشن</span>
+              </div>
+              <div class="ds-crm-grid">
+                <aside style="background:#FAFAFA; border-left:1px solid #E4E4E7; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
+                  <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <span style="width:30px; height:30px; border-radius:8px; background:#4B63D6; color:#FFFFFF; font-weight:900; display:flex; align-items:center; justify-content:center;">م</span>
+                      <div><div style="font-size:12px; font-weight:800;">مهر سی‌آرام</div><div style="font-size:9px; color:#71717A;">پنل تیم فروش</div></div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:4px; font-size:11px;">
+                      <div style="padding:7px 9px; color:#52525B;">نمای کلی</div>
+                      <div style="padding:7px 9px; border-radius:7px; background:#EEF2FF; color:#374BB5; font-weight:700; display:flex; justify-content:space-between;"><span>معاملات</span><span class="tnum" style="background:#4B63D6; color:#FFFFFF; padding:0 6px; border-radius:99px; font-size:9px;">۲۴</span></div>
+                      <div style="padding:7px 9px; color:#52525B;">شرکت‌ها</div>
+                      <div style="padding:7px 9px; color:#52525B;">پیش‌فاکتورها</div>
+                      <div style="padding:7px 9px; color:#52525B;">تیم فروش</div>
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px; padding-top:12px; border-top:1px solid #E4E4E7;">
+                    <span style="width:30px; height:30px; border-radius:50%; background:#E0E7FF; color:#374BB5; font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center;">ن‌ش</span>
+                    <div><div style="font-size:10.5px; font-weight:800;">نگار شریفی</div><div style="font-size:9px; color:#71717A;">مدیر فروش B2B</div></div>
+                  </div>
+                </aside>
+
+                <div style="padding:18px; min-width:0; display:flex; flex-direction:column; gap:16px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <div><strong style="font-size:15px;">معاملات فعال سازمانی</strong><div style="font-size:10.5px; color:#71717A;">فصل چهارم ۱۴۰۵ · ۲۴ پرونده ثبت‌شده در پایپ‌لاین</div></div>
+                    <span style="padding:7px 14px; border-radius:8px; background:#4B63D6; color:#FFFFFF; font-size:11px; font-weight:800;">+ معامله جدید</span>
+                  </div>
+                  <div class="ds-kpi-3">
+                    <div class="ds-kpi-box" style="background:#FAFAFA;"><div style="font-size:10px; color:#71717A;">ارزش کل پایپ‌لاین</div><div class="tnum" style="font-size:15px; font-weight:900; margin-top:3px;">۱.۸۴ میلیارد ت</div></div>
+                    <div class="ds-kpi-box" style="background:#FAFAFA;"><div style="font-size:10px; color:#71717A;">پرونده‌های باز</div><div class="tnum" style="font-size:15px; font-weight:900; margin-top:3px;">۲۴ پرونده</div></div>
+                    <div class="ds-kpi-box" style="background:#FAFAFA;"><div style="font-size:10px; color:#71717A;">نرخ تبدیل موفق</div><div class="tnum" style="font-size:15px; font-weight:900; margin-top:3px;">۶۸٫۵٪</div></div>
+                  </div>
+                  <div class="ds-table-wrap">
+                    <table class="ds-table">
+                      <thead><tr><th>شرکت / پروژه</th><th>کارشناس</th><th>ارزش قرارداد</th><th>وضعیت</th><th>تاریخ</th></tr></thead>
+                      <tbody>
+                        <tr><td><strong>گروه مالی سپهر</strong><div style="font-size:9px; color:#71717A;">زیرساخت پرداخت سازمانی</div></td><td>علی نادری</td><td class="tnum" style="font-weight:700;">۴۸۰,۰۰۰,۰۰۰ ت</td><td><span class="ds-pill-st" style="background:#EEF2FF; color:#374BB5; border-color:#C7D2FE;">تأییدشده</span></td><td class="tnum">۱۲ دی</td></tr>
+                        <tr><td><strong>ابرسامانه پارس</strong><div style="font-size:9px; color:#71717A;">لایسنس ۲۰۰ کاربره سالانه</div></td><td>مهسا کریمی</td><td class="tnum" style="font-weight:700;">۳۲۰,۵۰۰,۰۰۰ ت</td><td><span class="ds-pill-st" style="background:#F0F9FF; color:#0369A1; border-color:#BAE6FD;">در حال مذاکره</span></td><td class="tnum">۱۰ دی</td></tr>
+                        <tr><td><strong>لجستیک پیشرو</strong><div style="font-size:9px; color:#71717A;">ردیابی هوشمند ناوگان</div></td><td>رضا تهرانی</td><td class="tnum" style="font-weight:700;">۲۹۰,۰۰۰,۰۰۰ ت</td><td><span class="ds-pill-st" style="background:#EEF2FF; color:#374BB5; border-color:#C7D2FE;">تأییدشده</span></td><td class="tnum">۰۸ دی</td></tr>
+                        <tr><td><strong>هلدینگ دارویی سینا</strong><div style="font-size:9px; color:#71717A;">پنل گزارش‌گیری BI</div></td><td>سارا رضایی</td><td class="tnum" style="font-weight:700;">۵۱۰,۰۰۰,۰۰۰ ت</td><td><span class="ds-pill-st" style="background:#FFFBEB; color:#92400E; border-color:#FDE68A;">نیاز به تأیید</span></td><td class="tnum">۰۵ دی</td></tr>
+                        <tr><td><strong>فین‌تک رایا</strong><div style="font-size:9px; color:#71717A;">اشتراک تیمی ۶ ماهه</div></td><td>پویا حیدری</td><td class="tnum" style="font-weight:700;">۸۵,۰۰۰,۰۰۰ ت</td><td><span class="ds-pill-st" style="background:#FEF2F2; color:#991B1B; border-color:#FECACA;">مدارک ناقص</span></td><td class="tnum">۰۳ دی</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <aside style="background:#FAFAFA; border-right:1px solid #E4E4E7; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+                  <div style="display:flex; flex-direction:column; gap:14px;">
+                    <div style="background:#FFFFFF; border:1px solid #E4E4E7; border-radius:10px; padding:12px;">
+                      <div style="display:flex; justify-content:space-between; font-size:10.5px; font-weight:700;"><span>هدف فروش فصلی</span><span class="tnum" style="background:#E0E7FF; color:#374BB5; padding:1px 6px; border-radius:99px; font-size:9.5px;">۸۲٪</span></div>
+                      <div class="tnum" style="font-size:17px; font-weight:900; margin:6px 0;">۱,۸۴۰ میلیون ت</div>
+                      <div style="height:6px; border-radius:99px; background:#F4F4F5; overflow:hidden;"><span style="display:block; width:82%; height:100%; background:#4B63D6;"></span></div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:7px; font-size:10px;">
+                      <strong style="font-size:11px;">آخرین فعالیت‌های تیم</strong>
+                      <div style="background:#FFFFFF; border:1px solid #E4E4E7; border-radius:8px; padding:8px;"><strong>قرارداد سپهر امضا شد</strong><div style="font-size:9px; color:#71717A;">علی نادری · ۱۴ دقیقه پیش</div></div>
+                      <div style="background:#FFFFFF; border:1px solid #E4E4E7; border-radius:8px; padding:8px;"><strong>پیش‌فاکتور سینا ارسال شد</strong><div style="font-size:9px; color:#71717A;">سارا رضایی · ۲ ساعت پیش</div></div>
+                    </div>
+                  </div>
+                  <div style="background:#EEF2FF; border:1px solid #C7D2FE; border-radius:8px; padding:7px 10px; font-size:10px; font-weight:700; color:#374BB5; display:flex; justify-content:space-between;">
+                    <span>پوشش توکن صفحه</span><span class="tnum">۱۰۰٪ متصل</span>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- فصل ۰۶ — گردش کار ۴ مرحله‌ای -->
+      <div id="ds-ch6" class="ds-ch6">
+        <div class="ds-ch6-sticky">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <div class="ds-eyebrow" style="color:#A1A1AA;">۰۶ / گردش کار چندبرندی</div>
+              <h2 class="ds-h2">برند شما. صفحه بعدی شما</h2>
+              <p style="font-size:13.5px; color:#A1A1AA; margin-top:6px;">از انتخاب برند در فیگما تا تحویل دقیق توکن‌ها به کد — یک مسیر شفاف و بدون اصطکاک.</p>
+            </div>
+            <div class="ds-wf-step active" data-wf="0" style="--wf-color:#4B63D6;">
+              <div style="width:38px; height:38px; border-radius:9px; background:rgba(75,99,214,0.18); color:#818CF8; font-weight:900; display:flex; align-items:center; justify-content:center; flex-shrink:0;">۰۱</div>
+              <div><div style="font-size:10.5px; color:#A1A1AA;">مرحله ۱ · تم و برند</div><strong style="font-size:14.5px; display:block; margin-top:2px;">انتخاب برند و حالت روشن/تیره</strong><p style="font-size:12px; color:#D4D4D8; margin-top:3px;">برند و حالت روشن/تیره را مستقیم روی فریم فیگما تنظیم کنید یا پالت برند جدید را بدون تغییر کامپوننت‌ها اضافه کنید.</p></div>
+            </div>
+            <div class="ds-wf-step" data-wf="1" style="--wf-color:#84CC16;">
+              <div style="width:38px; height:38px; border-radius:9px; background:rgba(132,204,22,0.18); color:#A3E635; font-weight:900; display:flex; align-items:center; justify-content:center; flex-shrink:0;">۰۲</div>
+              <div><div style="font-size:10.5px; color:#A1A1AA;">مرحله ۲ · کامپوننت‌های متصل</div><strong style="font-size:14.5px; display:block; margin-top:2px;">چیدمان با هسته مشترک و Auto Layout</strong><p style="font-size:12px; color:#D4D4D8; margin-top:3px;">صفحه جدید را با کتابخانه استاندارد و بدون هیچ مقدار ثابت بسازید تا در تمام سایزها و برندها یکپارچه بماند.</p></div>
+            </div>
+            <div class="ds-wf-step" data-wf="2" style="--wf-color:#D94A38;">
+              <div style="width:38px; height:38px; border-radius:9px; background:rgba(217,74,56,0.18); color:#F87171; font-weight:900; display:flex; align-items:center; justify-content:center; flex-shrink:0;">۰۳</div>
+              <div><div style="font-size:10.5px; color:#A1A1AA;">مرحله ۳ · بازبینی در فیگما</div><strong style="font-size:14.5px; display:block; margin-top:2px;">تست لبه‌های واقعی پیش از توسعه</strong><p style="font-size:12px; color:#D4D4D8; margin-top:3px;">متن‌های طولانی، وضعیت‌های خطا، حالت‌های خالی و کنتراست هر ۱۰ تم را پیش از تحویل به تیم فنی بررسی کنید.</p></div>
+            </div>
+            <div class="ds-wf-step" data-wf="3" style="--wf-color:#FACC15;">
+              <div style="width:38px; height:38px; border-radius:9px; background:rgba(250,204,21,0.18); color:#FACC15; font-weight:900; display:flex; align-items:center; justify-content:center; flex-shrink:0;">۰۴</div>
+              <div><div style="font-size:10.5px; color:#A1A1AA;">مرحله ۴ · تحویل به کد (Handoff)</div><strong style="font-size:14.5px; display:block; margin-top:2px;">انتقال خودکار DTCG JSON به کد</strong><p style="font-size:12px; color:#D4D4D8; margin-top:3px;">خروجی مستقیم توکن‌ها به React، TypeScript و CSS Variables برای هم‌ترازی صددرصدی طراحی و توسعه.</p></div>
+            </div>
+          </div>
+
+          <div class="ds-brutalist-stack" aria-hidden="true">
+            <svg viewBox="0 0 340 540" style="position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none;">
+              <path d="M 70 0 C 30 140, 120 280, 60 540" fill="none" stroke="#4B63D6" stroke-width="3.5" stroke-opacity="0.3" />
+              <path class="ds-neon-pulse" d="M 70 0 C 30 140, 120 280, 60 540" fill="none" stroke="#4B63D6" stroke-width="4.5" stroke-dasharray="130 560" stroke-dashoffset="160" />
+              <path d="M 140 0 C 190 160, 90 320, 160 540" fill="none" stroke="#FACC15" stroke-width="3.5" stroke-opacity="0.3" />
+              <path class="ds-neon-pulse" d="M 140 0 C 190 160, 90 320, 160 540" fill="none" stroke="#FACC15" stroke-width="4.5" stroke-dasharray="130 560" stroke-dashoffset="180" />
+              <path d="M 210 0 C 160 180, 260 340, 200 540" fill="none" stroke="#D94A38" stroke-width="3.5" stroke-opacity="0.3" />
+              <path class="ds-neon-pulse" d="M 210 0 C 160 180, 260 340, 200 540" fill="none" stroke="#D94A38" stroke-width="4.5" stroke-dasharray="130 560" stroke-dashoffset="200" />
+              <path d="M 270 0 C 310 170, 220 330, 280 540" fill="none" stroke="#84CC16" stroke-width="3.5" stroke-opacity="0.3" />
+              <path class="ds-neon-pulse" d="M 270 0 C 310 170, 220 330, 280 540" fill="none" stroke="#84CC16" stroke-width="4.5" stroke-dasharray="130 560" stroke-dashoffset="220" />
+            </svg>
+            <div class="ds-concrete-block"><div style="display:flex; flex-direction:column; gap:6px;"><span style="width:60px; height:5px; background:rgba(255,255,255,0.1); border-radius:4px;"></span><span style="width:36px; height:5px; background:rgba(255,255,255,0.05); border-radius:4px;"></span></div><div style="display:flex; gap:8px;"><div class="ds-win-pane" data-win="0" data-color="#4B63D6"></div><div class="ds-win-pane"></div></div></div>
+            <div class="ds-concrete-block" style="transform:translateX(-18px);"><div style="display:flex; flex-direction:column; gap:6px;"><span style="width:60px; height:5px; background:rgba(255,255,255,0.1); border-radius:4px;"></span><span style="width:36px; height:5px; background:rgba(255,255,255,0.05); border-radius:4px;"></span></div><div style="display:flex; gap:8px;"><div class="ds-win-pane" data-win="1" data-color="#84CC16"></div><div class="ds-win-pane"></div></div></div>
+            <div class="ds-concrete-block" style="transform:translateX(10px);"><div style="display:flex; flex-direction:column; gap:6px;"><span style="width:60px; height:5px; background:rgba(255,255,255,0.1); border-radius:4px;"></span><span style="width:36px; height:5px; background:rgba(255,255,255,0.05); border-radius:4px;"></span></div><div style="display:flex; gap:8px;"><div class="ds-win-pane" data-win="2" data-color="#D94A38"></div><div class="ds-win-pane"></div></div></div>
+            <div class="ds-concrete-block" style="transform:translateX(-12px);"><div style="display:flex; flex-direction:column; gap:6px;"><span style="width:60px; height:5px; background:rgba(255,255,255,0.1); border-radius:4px;"></span><span style="width:36px; height:5px; background:rgba(255,255,255,0.05); border-radius:4px;"></span></div><div style="display:flex; gap:8px;"><div class="ds-win-pane" data-win="3" data-color="#FACC15"></div><div class="ds-win-pane"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- فصل ۰۷ — مخاطبان هدف -->
+      <div id="ds-ch7" class="ds-inner ds-ch7">
+        <div class="ds-eyebrow" style="color:#A1A1AA;">۰۷ / مخاطبان هدف</div>
+        <h2 class="ds-h2">برای چه تیم‌هایی ساخته شده؟</h2>
+
+        <div class="ds-aud-3">
+          <div class="ds-card ds-prob-card">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div><h3 style="font-size:18px; font-weight:800;">تیم‌های محصول</h3><div style="font-size:11.5px; color:#A1A1AA;">پنل‌های سازمانی و SaaS</div></div>
+              <div style="border-radius:12px; background:#FFFFFF; color:#09090B; border:1px solid #E4E4E7; overflow:hidden;">
+                <div style="background:#FAFAFA; border-bottom:1px solid #F4F4F5; padding:8px 11px; display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; align-items:center; gap:6px;"><span style="width:20px; height:20px; border-radius:5px; background:#4B63D6; color:#FFFFFF; font-size:9px; font-weight:900; display:flex; align-items:center; justify-content:center;">ن</span><strong style="font-size:10px;">خزانه و اشتراک‌های فعال</strong></div>
+                  <span style="font-size:8.5px; font-weight:700; color:#065F46; background:#ECFDF5; border:1px solid #A7F3D0; padding:1px 6px; border-radius:99px;">● همگام</span>
+                </div>
+                <div style="padding:11px; display:flex; flex-direction:column; gap:9px;">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+                    <div><div style="font-size:9px; color:#71717A;">درآمد خالص · دی ۱۴۰۵</div><div class="tnum" style="font-size:14.5px; font-weight:900;">۴۸۲,۵۰۰,۰۰۰ <span style="font-size:9px; color:#71717A;">تومان</span></div></div>
+                    <span dir="ltr" class="tnum" style="font-size:9px; font-weight:700; color:#374BB5; background:#EEF2FF; border:1px solid #C7D2FE; padding:1px 6px; border-radius:99px;">+۱۸٫۴٪</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr 82px; gap:6px; align-items:end;">
+                    <div style="background:#FAFAFA; border:1px solid #F4F4F5; border-radius:7px; padding:5px 7px;"><div style="font-size:8px; color:#71717A;">کاربران فعال</div><strong class="tnum" style="font-size:11px;">۲,۴۱۸</strong></div>
+                    <div style="background:#FAFAFA; border:1px solid #F4F4F5; border-radius:7px; padding:5px 7px;"><div style="font-size:8px; color:#71717A;">نرخ حفظ</div><strong class="tnum" style="font-size:11px; color:#065F46;">۹۶٫۴٪</strong></div>
+                    <div style="display:flex; align-items:flex-end; gap:3px; height:36px;">
+                      <span style="flex:1; height:38%; background:#E0E7FF; border-radius:3px 3px 0 0;"></span><span style="flex:1; height:54%; background:#E0E7FF; border-radius:3px 3px 0 0;"></span><span style="flex:1; height:46%; background:#E0E7FF; border-radius:3px 3px 0 0;"></span><span style="flex:1; height:70%; background:#E0E7FF; border-radius:3px 3px 0 0;"></span><span style="flex:1; height:100%; background:#4B63D6; border-radius:3px 3px 0 0;"></span>
+                    </div>
+                  </div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                    <div style="height:30px; border-radius:7px; background:#4B63D6; color:#FFFFFF; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center;">+ گزارش جدید</div>
+                    <div style="height:30px; border-radius:7px; background:#FAFAFA; border:1px solid #E4E4E7; color:#3F3F46; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center;">خروجی PDF</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="font-size:12px; line-height:1.8; display:flex; flex-direction:column; gap:8px;">
+              <div><div style="font-size:10.5px; color:#71717A; font-weight:700;">نیاز اصلی:</div><p style="color:#E4E4E7;">سریع‌تر به اولین صفحات برسند و فیچرهای بعدی را روی همان زیرساخت طراحی اضافه کنند.</p></div>
+              <div><div style="font-size:10.5px; color:#71717A; font-weight:700;">دستاورد:</div><p style="color:#A1A1AA;">فلوها و کامپوننت‌های قابل ویرایش با حالت روشن و تیره در یک سیستم واحد.</p></div>
+            </div>
+          </div>
+
+          <div class="ds-card ds-prob-card">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div><h3 style="font-size:18px; font-weight:800;">استودیوها و آژانس‌های چندبرندی</h3><div style="font-size:11.5px; color:#A1A1AA;">پروژه‌های متعدد کارفرمایان</div></div>
+              <div style="height:148px; border-radius:12px; background:#FFFFFF; padding:12px; display:flex; align-items:center; justify-content:center; gap:8px;">
+                <div style="width:52px; height:96px; border-radius:7px; background:#4B63D6; padding:7px; display:flex; flex-direction:column; justify-content:space-between;"><span style="width:20px; height:4px; background:rgba(255,255,255,0.5); border-radius:4px;"></span><span style="height:12px; background:rgba(255,255,255,0.25); border-radius:4px;"></span></div>
+                <div style="width:52px; height:96px; border-radius:7px; background:#84CC16; padding:7px; transform:translateY(4px); display:flex; flex-direction:column; justify-content:space-between;"><span style="width:20px; height:4px; background:rgba(0,0,0,0.35); border-radius:4px;"></span><span style="height:12px; background:rgba(0,0,0,0.2); border-radius:4px;"></span></div>
+                <div style="width:52px; height:96px; border-radius:7px; background:#D94A38; padding:7px; transform:translateY(8px); display:flex; flex-direction:column; justify-content:space-between;"><span style="width:20px; height:4px; background:rgba(255,255,255,0.5); border-radius:4px;"></span><span style="height:12px; background:rgba(255,255,255,0.25); border-radius:4px;"></span></div>
+                <div style="width:52px; height:96px; border-radius:7px; background:#13182E; padding:7px; transform:translateY(12px); display:flex; flex-direction:column; justify-content:space-between;"><span style="width:20px; height:4px; background:rgba(255,255,255,0.5); border-radius:4px;"></span><span style="height:12px; background:rgba(255,255,255,0.25); border-radius:4px;"></span></div>
+              </div>
+            </div>
+            <div style="font-size:12px; line-height:1.8; display:flex; flex-direction:column; gap:8px;">
+              <div><div style="font-size:10.5px; color:#71717A; font-weight:700;">نیاز اصلی:</div><p style="color:#E4E4E7;">پروژه‌های کارفرماها را از یک سیستم مشترک شروع کنند و هویت بصری هر برند را سریع تطبیق دهند.</p></div>
+              <div><div style="font-size:10.5px; color:#71717A; font-weight:700;">دستاورد:</div><p style="color:#A1A1AA;">انطباق کامپوننت‌های مشترک روی ۵ برند آماده و امکان اعتبارسنجی پالت‌های سفارشی.</p></div>
+            </div>
+          </div>
+
+          <div class="ds-card ds-prob-card">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div><h3 style="font-size:18px; font-weight:800;">تیم‌های طراحی و توسعه</h3><div style="font-size:11.5px; color:#A1A1AA;">Design-to-Code Handoff</div></div>
+              <div dir="ltr" style="height:148px; border-radius:12px; background:#18181D; border:1px solid rgba(255,255,255,0.1); padding:14px; display:flex; flex-direction:column; justify-content:space-between;">
+                <div class="mono" style="font-size:10px; color:#A3E635; font-weight:700;">DTCG JSON → CSS VARS</div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
+                  <span class="mono" style="font-size:9px; padding:6px; border-radius:6px; background:rgba(255,255,255,0.06); color:#D4D4D8;">bg/brand</span>
+                  <span class="mono" style="font-size:9px; padding:6px; border-radius:6px; background:rgba(255,255,255,0.06); color:#D4D4D8;">radius/md</span>
+                  <span class="mono" style="font-size:9px; padding:6px; border-radius:6px; background:rgba(255,255,255,0.06); color:#D4D4D8;">space/16</span>
+                  <span class="mono" style="font-size:9px; padding:6px; border-radius:6px; background:rgba(255,255,255,0.06); color:#D4D4D8;">text/ink</span>
+                  <span class="mono" style="font-size:9px; padding:6px; border-radius:6px; background:rgba(255,255,255,0.06); color:#D4D4D8;">state/focus</span>
+                  <span class="mono" style="font-size:9px; padding:6px; border-radius:6px; background:rgba(255,255,255,0.06); color:#D4D4D8;">border/1</span>
+                </div>
+              </div>
+            </div>
+            <div style="font-size:12px; line-height:1.8; display:flex; flex-direction:column; gap:8px;">
+              <div><div style="font-size:10.5px; color:#71717A; font-weight:700;">نیاز اصلی:</div><p style="color:#E4E4E7;">فاصله میان فایل فیگما و کد فرانت‌اند را از بین ببرند و با یک زبان مشترک از توکن‌ها کار کنند.</p></div>
+              <div><div style="font-size:10.5px; color:#71717A; font-weight:700;">دستاورد:</div><p style="color:#A1A1AA;">ساختار متغیرهای هماهنگ با W3C DTCG JSON و خروجی آماده برای CSS Variables.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- فصل ۰۸ — از دیزاین کیت تا محصول واقعی + رکورد T01 Raha -->
+      <div id="ds-ch8" class="ds-inner ds-ch8">
+        <div class="ds-card ds-closing-card">
+          <svg viewBox="0 0 600 220" style="position:absolute; top:0; left:0; width:380px; max-width:70%; height:auto; pointer-events:none; opacity:0.85;" aria-hidden="true">
+            <path d="M 580 140 Q 380 220 220 40" fill="none" stroke="#D94A38" stroke-width="2" stroke-dasharray="6 6" stroke-opacity="0.65" />
+            <g id="ds-pen-nib" transform="translate(270, 42) rotate(32)">
+              <path d="M 0 0 L 42 18 L 28 56 L 0 42 Z" fill="rgba(217, 74, 56, 0.55)" stroke="#FCA5A5" stroke-width="1.5" />
+              <circle cx="18" cy="24" r="4" fill="#07070A" stroke="#FCA5A5" stroke-width="1" />
+            </g>
+          </svg>
+
+          <div style="position:relative; z-index:2; max-width:640px;">
+            <div class="ds-eyebrow" style="color:#A1A1AA;">۰۸ / جمع‌بندی معماری</div>
+            <h2 class="ds-h2">از دیزاین کیت تا محصول واقعی</h2>
+            <p style="font-size:14.5px; color:#D4D4D8; margin-top:10px; line-height:1.85;">
+              کامپوننت‌ها، فلوهای قابل ویرایش و تم‌های متصل در یک ساختار استاندارد؛ از جایی شروع کنید که زیرساخت هر برند از قبل آماده است.
+            </p>
+          </div>
+
+          <div class="ds-scope-2">
+            <div style="border-radius:16px; background:#0B0B0F; border:1px solid rgba(255,255,255,0.1); padding:22px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+              <div>
+                <div style="font-size:10.5px; color:#71717A; font-weight:700;">دامنه پوشش (SCOPE)</div>
+                <h3 style="font-size:19px; font-weight:800; margin:4px 0 14px;">۱۰ فلو کامل دسکتاپ و موبایل</h3>
+                <div style="border-radius:12px; background:#07070A; border:1px solid rgba(255,255,255,0.08); padding:12px; display:flex; flex-direction:column; gap:10px;">
+                  <div style="display:grid; grid-template-columns:1.6fr 1fr; gap:10px;">
+                    <div style="border-radius:10px; background:#FFFFFF; color:#09090B; border:1px solid #E4E4E7; overflow:hidden;">
+                      <div style="background:#FAFAFA; border-bottom:1px solid #E4E4E7; padding:6px 9px; display:flex; justify-content:space-between; font-size:9px; font-weight:800;">
+                        <span>داشبورد · سفارش‌ها</span>
+                        <span class="tnum" style="color:#374BB5; background:#EEF2FF; padding:1px 5px; border-radius:4px;">فلو ۰۴ از ۱۰</span>
+                      </div>
+                      <div style="padding:9px; display:flex; flex-direction:column; gap:7px;">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                          <div style="background:#FAFAFA; border:1px solid #F4F4F5; border-radius:6px; padding:6px;"><div style="font-size:8px; color:#71717A;">فروش امروز</div><strong class="tnum" style="font-size:11.5px;">۴۲.۸ م.ت</strong></div>
+                          <div style="background:#FAFAFA; border:1px solid #F4F4F5; border-radius:6px; padding:6px;"><div style="font-size:8px; color:#71717A;">تراکنش موفق</div><strong class="tnum" style="font-size:11.5px;">۱۲۸ مورد</strong></div>
+                        </div>
+                        <div style="border:1px solid #F4F4F5; border-radius:6px; font-size:9px;">
+                          <div style="padding:5px 7px; border-bottom:1px solid #F4F4F5; display:flex; justify-content:space-between;"><strong>گروه سپهر</strong><span style="color:#065F46; background:#ECFDF5; padding:0 5px; border-radius:99px; font-weight:700;">تسویه‌شده</span></div>
+                          <div style="padding:5px 7px; border-bottom:1px solid #F4F4F5; display:flex; justify-content:space-between;"><strong>آرمان داده</strong><span style="color:#374BB5; background:#EEF2FF; padding:0 5px; border-radius:99px; font-weight:700;">در بررسی</span></div>
+                          <div style="padding:5px 7px; display:flex; justify-content:space-between;"><strong>رایا سیستم</strong><span style="color:#991B1B; background:#FEF2F2; padding:0 5px; border-radius:99px; font-weight:700;">نقص مدرک</span></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="border-radius:16px; background:#18181B; padding:5px; border:1px solid rgba(255,255,255,0.14); display:flex;">
+                      <div style="border-radius:12px; background:#FFFFFF; color:#09090B; width:100%; padding:8px; display:flex; flex-direction:column; justify-content:space-between; gap:6px;">
+                        <div style="border-radius:8px; background:#4B63D6; color:#FFFFFF; padding:8px;">
+                          <div style="font-size:8px; color:#E0E7FF;">کیف پول سازمانی</div>
+                          <div class="tnum" style="font-size:11px; font-weight:900;">۴۸۲.۵ م.ت</div>
+                          <div style="display:flex; align-items:flex-end; gap:3px; height:18px; margin-top:5px;">
+                            <span style="flex:1; height:40%; background:rgba(255,255,255,0.45); border-radius:2px 2px 0 0;"></span><span style="flex:1; height:65%; background:rgba(255,255,255,0.45); border-radius:2px 2px 0 0;"></span><span style="flex:1; height:52%; background:rgba(255,255,255,0.45); border-radius:2px 2px 0 0;"></span><span style="flex:1; height:100%; background:#FFFFFF; border-radius:2px 2px 0 0;"></span>
+                          </div>
+                        </div>
+                        <div style="background:#FAFAFA; border:1px solid #F4F4F5; border-radius:6px; padding:5px 6px; display:flex; justify-content:space-between; font-size:8.5px;"><strong>واریز سپهر</strong><span class="tnum" style="color:#059669; font-weight:800;">+۱۸.۵</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                    <span style="font-size:9px; padding:2px 7px; border-radius:5px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#D4D4D8;">احراز هویت</span>
+                    <span style="font-size:9px; padding:2px 7px; border-radius:5px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#D4D4D8;">داشبورد تحلیلی</span>
+                    <span style="font-size:9px; padding:2px 7px; border-radius:5px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#D4D4D8;">جدول سفارش‌ها</span>
+                    <span style="font-size:9px; padding:2px 7px; border-radius:5px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#D4D4D8;">تنظیمات برند</span>
+                    <span style="font-size:9px; padding:2px 7px; border-radius:5px; background:rgba(75,99,214,0.18); border:1px solid rgba(165,180,252,0.3); color:#A5B4FC;">+۶ فلو دیگر</span>
+                  </div>
+                </div>
+              </div>
+              <p style="font-size:12px; color:#A1A1AA;">ده فلو واقعی محصول که فرم‌ها، جداول، ناوبری و وضعیت‌های خطا را در کنار هم به کار می‌گیرند.</p>
+            </div>
+
+            <div style="border-radius:16px; background:#0B0B0F; border:1px solid rgba(255,255,255,0.1); padding:22px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+              <div>
+                <div style="font-size:10.5px; color:#71717A; font-weight:700;">جایگاه (POSITIONING)</div>
+                <h3 style="font-size:19px; font-weight:800; margin:4px 0 14px;">نقطه شروع مطمئن برای هر برند جدید</h3>
+                <div style="min-height:218px; border-radius:12px; background:#07070A; border:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; gap:32px;">
+                  <div id="ds-torus-1" style="width:68px; height:68px; border-radius:50%; border:12px solid #5B74E8; box-shadow:inset 0 0 12px rgba(255,255,255,0.45), 0 0 26px rgba(75,99,214,0.45);"></div>
+                  <div id="ds-torus-2" style="width:68px; height:68px; border-radius:50%; border:12px solid #27272A; box-shadow:inset 0 0 10px rgba(255,255,255,0.18), 0 8px 20px rgba(0,0,0,0.8);"></div>
+                </div>
+              </div>
+              <p style="font-size:12px; color:#A1A1AA;">همان کامپوننت‌ها، متغیرها و استانداردهای کنتراست را بدون دوباره کاری به هر برند و محصول جدید ببرید.</p>
+            </div>
+          </div>
+
+          <div class="ds-t01-bar">
+            <div class="ds-t01-box absent">
+              <strong style="color:#FFFFFF; display:block; margin-bottom:4px;"><span class="mono" style="font-size:10.5px;">ABSENT</span> · نقش تعریف‌نشده</strong>
+              زمانی که پروژه عمداً نقشی را تعریف نکرده باشد، خطا محسوب نمی‌شود و از ارجاع شکسته تفکیک می‌گردد.
+            </div>
+            <div class="ds-t01-box invalid">
+              <strong style="color:#FCA5A5; display:block; margin-bottom:4px;"><span class="mono" style="font-size:10.5px;">BEFORE · T01 · Raha</span></strong>
+              <span class="mono" style="font-size:10px; color:#FECACA;">Project Config/Raha/Bg/primary-default → INVALID</span>
+            </div>
+            <div class="ds-t01-box ok">
+              <strong style="color:#6EE7B7; display:block; margin-bottom:4px;"><span class="mono" style="font-size:10.5px;">AFTER · T01 · Raha</span> · ۰ ارجاع شکسته</strong>
+              <span class="mono" style="font-size:10px; color:#A7F3D0;">→ Primitive/Blue Violet/500 (#6366F1) · 72 CONFIGURED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         02: BORDAR PLUS (FULL-SCROLL DESKTOP + MOBILE)
+         ====================================================================== -->
+    <section id="bordar" class="project-section" style="--section-accent: var(--accent-bordar);">
+      <div class="container">
+        <div class="project-head">
+          <div>
+            <div class="eyebrow"><span class="dot"></span>02 · RESPONSIVE CASE STUDY · BORDAR PLUS</div>
+            <h2>بردار پلاس — وب‌سایت شرکت مهندسی و معماری</h2>
+            <p>نمایش کامل دسکتاپ (1440px) و موبایل (428px) در کنار هم — با توضیح‌های کوتاه و پشتیبان و بدون برش تصاویر.</p>
+          </div>
+          <div class="meta-specs">
+            <div class="meta-spec"><label>نقش</label><strong>طراح UI/UX انفرادی</strong></div>
+            <div class="meta-spec"><label>سال</label><strong>۱۴۰۴–۱۴۰۵</strong></div>
+            <div class="meta-spec"><label>ابعاد</label><strong class="en">Desktop + Mobile</strong></div>
+            <div class="meta-spec"><label>زبان</label><strong class="en">English / LTR</strong></div>
+          </div>
+        </div>
+
+        <div class="sub-band">
+          <h3>الف) صفحهٔ اصلی (Landing) — اسکرول کامل دسکتاپ + موبایل</h3>
+          <span>بدون برش تصویر · نسخهٔ واقعی خروجی‌گرفته‌شده از فیگما</span>
+        </div>
+
+        <div class="showcase-grid reveal">
+          <aside class="notes-rail">
+            <div class="rail-note">
+              <span class="idx">01 · HIERARCHY</span>
+              <h4>گرید معماری و کنتراست</h4>
+              <p>ترکیب خطوط راهنما و کنتراست تیره/روشن برای انتقال دقت و اعتبار مهندسی.</p>
+            </div>
+            <div class="rail-note">
+              <span class="idx">02 · RESPONSIVE</span>
+              <h4>بازچینی واقعی موبایل</h4>
+              <p>منوی فشرده، تک‌ستونه‌شدن کارت‌ها و خوانایی تایپوگرافی روی 428px.</p>
+            </div>
+            <div class="rail-note subtle">
+              <span class="idx">SCOPE</span>
+              <h4>محدودهٔ طراحی</h4>
+              <p>فقط دسکتاپ و موبایل طراحی شده‌اند (تبلت در این پروژه نبوده است).</p>
+            </div>
+          </aside>
+
+          <div>
+            <div class="col-caption"><span>DESKTOP · 1440 × 6437</span><span class="live-tag">● REAL PNG</span></div>
+            <div class="design-frame">
+              <img src="assets/bordar-landing-desktop.png" alt="صفحه اصلی بردار پلاس — دسکتاپ" data-dims="1440 × 6437" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <div>
+            <div class="col-caption"><span>MOBILE · 428 × 8434</span><span class="live-tag">● REAL PNG</span></div>
+            <div class="mobile-bezel">
+              <div class="mobile-bezel-inner">
+                <img src="assets/bordar-landing-mobile.png" alt="صفحه اصلی بردار پلاس — موبایل" data-dims="428 × 8434" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-band">
+          <h3>ب) صفحهٔ خدمات (Services) — اسکرول کامل دسکتاپ + موبایل</h3>
+          <span>تمام ارتفاع هر دو صفحه بدون برش</span>
+        </div>
+
+        <div class="showcase-grid reveal">
+          <aside class="notes-rail">
+            <div class="rail-note">
+              <span class="idx">01 · SERVICES</span>
+              <h4>شبکهٔ ۷ کارتهٔ خدمات</h4>
+              <p>چیدمان تیره و منظم برای اسکن سریع خدمات فنی و مشاوره‌ای.</p>
+            </div>
+            <div class="rail-note">
+              <span class="idx">02 · RHYTHM</span>
+              <h4>تنفس بصری</h4>
+              <p>تغییر به پس‌زمینهٔ روشن در بخش رویکرد برای کنترل خستگی چشم.</p>
+            </div>
+            <div class="rail-note">
+              <span class="idx">03 · CASE STUDY</span>
+              <h4>Challenge / Result</h4>
+              <p>اسلایدر مینی‌کیس‌استادی با تفکیک واضح چالش، راه‌حل و نتیجه.</p>
+            </div>
+            <div class="rail-note subtle">
+              <span class="idx">CLEANUP</span>
+              <h4>اصلاح قبل از انتشار</h4>
+              <p>آیکون‌های بخش ابزارها موقت‌اند و پیش از تحویل نهایی فایل جایگزین می‌شوند.</p>
+            </div>
+          </aside>
+
+          <div>
+            <div class="col-caption"><span>DESKTOP · 1440 × 5634</span><span class="live-tag">● REAL PNG</span></div>
+            <div class="design-frame">
+              <img src="assets/bordar-service-full.png" alt="صفحه خدمات بردار پلاس — دسکتاپ" data-dims="1440 × 5634" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <div>
+            <div class="col-caption"><span>MOBILE · 428 × 7602</span><span class="live-tag">● REAL PNG</span></div>
+            <div class="mobile-bezel">
+              <div class="mobile-bezel-inner">
+                <img src="assets/bordar-service-mobile.png" alt="صفحه خدمات بردار پلاس — موبایل" data-dims="428 × 7602" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="evidence-note">
+          سایر صفحات موجود در فایل <strong>Bordar Ui</strong> (قابل ارائه در جلسهٔ بررسی فایل فیگما): <strong>About Us</strong> (Desktop + Mobile)، <strong>Projects</strong> (Desktop + Mobile)، <strong>Client</strong> (Desktop + Mobile)، <strong>Solutions</strong> و <strong>Contact Us</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03: MAHSA SHAMS (EDTECH — 4 FULL-SCROLL DESKTOP + MOBILE PAIRS)
+         ====================================================================== -->
+    <section id="mahsa" class="project-section white-bg" style="--section-accent: var(--accent-mahsa);">
+      <div class="container">
+        <div class="project-head">
+          <div>
+            <div class="eyebrow"><span class="dot"></span>03 · RESPONSIVE PRODUCT CASE STUDY · EDTECH</div>
+            <h2>مهسا شمس — پلتفرم آموزش و کوچینگ تافل</h2>
+            <p>تجربهٔ یکپارچهٔ فارسی (RTL) در دسکتاپ (1440px) و موبایل (360px) — خروجی واقعی و کامل چهار جریان اصلی در کنار هم.</p>
+          </div>
+          <div class="meta-specs">
+            <div class="meta-spec"><label>نقش</label><strong>طراح محصول انفرادی</strong></div>
+            <div class="meta-spec"><label>سال</label><strong>۱۴۰۴–۱۴۰۵</strong></div>
+            <div class="meta-spec"><label>ابعاد</label><strong class="en">Desktop + Mobile</strong></div>
+            <div class="meta-spec"><label>زبان</label><strong class="en">Persian / RTL</strong></div>
+          </div>
+        </div>
+
+        <div class="sub-band">
+          <h3>الف) صفحهٔ اصلی (Home) — اسکرول کامل دسکتاپ + موبایل</h3>
+          <span>خروجی واقعی و باکیفیت کامل از فیگما — بدون برش</span>
+        </div>
+
+        <div class="showcase-grid reveal">
+          <aside class="notes-rail">
+            <div class="rail-note">
+              <span class="idx">01 · LANDING</span>
+              <h4>معرفی و جذب مخاطب</h4>
+              <p>زبان بصری روشن با پالت بنفش و زرد و دکمه‌های کپسولی برای فضای مدرن آموزشی.</p>
+            </div>
+            <div class="rail-note">
+              <span class="idx">02 · RESPONSIVE</span>
+              <h4>بازچینی واقعی موبایل</h4>
+              <p>طراحی متناظر روی 360px با Auto Layout عمودی در کنار نسخهٔ دسکتاپ 1440px.</p>
+            </div>
+            <div class="rail-note subtle">
+              <span class="idx">SYSTEM</span>
+              <h4>استایل‌های پایه</h4>
+              <p>تعریف Text و Color Styles یکپارچه در تمام صفحات وب و موبایل.</p>
+            </div>
+          </aside>
+
+          <div>
+            <div class="col-caption"><span>DESKTOP · 1440 × 8746</span><span class="live-tag">● REAL PNG</span></div>
+            <div class="design-frame">
+              <img src="assets/mahsa-home-desktop.png" alt="صفحه اصلی مهسا شمس — دسکتاپ" data-dims="1440 × 8746" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <div>
+            <div class="col-caption"><span>MOBILE · 360 × 10652</span><span class="live-tag">● REAL PNG</span></div>
+            <div class="mobile-bezel">
+              <div class="mobile-bezel-inner">
+                <img src="assets/mahsa-home-mobile.png" alt="صفحه اصلی مهسا شمس — موبایل" data-dims="360 × 10652" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-band">
+          <h3>ب) صفحهٔ تعیین سطح تخصصی تافل — دسکتاپ + موبایل</h3>
+          <span>سلسله‌مراتب روشن، کارت‌های خروجی آزمون و CTA واضح</span>
+        </div>
+
+        <div class="showcase-grid reveal">
+          <aside class="notes-rail">
+            <div class="rail-note">
+              <span class="idx">01 · CONVERSION</span>
+              <h4>جریان تبدیل مخاطب</h4>
+              <p>معرفی چهار مهارت آزمون، خروجی قابل انتظار و دعوت به اقدام متمرکز.</p>
+            </div>
+            <div class="rail-note">
+              <span class="idx">02 · ADAPTATION</span>
+              <h4>انطباق موبایل</h4>
+              <p>تک‌ستونه‌شدن کارت‌های مهارت و حفظ کنتراست و فضای لمسی در 360px.</p>
+            </div>
+          </aside>
+
+          <div>
+            <div class="col-caption"><span>DESKTOP · 1440 × 3329</span><span class="live-tag">● REAL PNG</span></div>
+            <div class="design-frame">
+              <img src="assets/mahsa-placement-desktop.png" alt="تعیین سطح تخصصی تافل مهسا شمس — دسکتاپ" data-dims="1440 × 3329" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <div>
+            <div class="col-caption"><span>MOBILE · 360 × 3570</span><span class="live-tag">● REAL PNG</span></div>
+            <div class="mobile-bezel">
+              <div class="mobile-bezel-inner">
+                <img src="assets/mahsa-placement-mobile.png" alt="تعیین سطح تخصصی تافل مهسا شمس — موبایل" data-dims="360 × 3570" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-band">
+          <h3>پ) کاتالوگ دوره‌ها (Courses) — دسکتاپ + موبایل</h3>
+          <span>جستجو، فیلتر دسته‌بندی و کارت‌های دوره در هر دو ابعاد</span>
+        </div>
+
+        <div class="showcase-grid reveal">
+          <aside class="notes-rail">
+            <div class="rail-note">
+              <span class="idx">01 · CATALOG</span>
+              <h4>کشف و فیلتر دوره‌ها</h4>
+              <p>ترکیب نوار جستجو، فیلتر جانبی در دسکتاپ و کارت‌های منظم برای مقایسهٔ سریع.</p>
+            </div>
+            <div class="rail-note subtle">
+              <span class="idx">CLEANUP</span>
+              <h4>نکتهٔ بصری</h4>
+              <p>در نسخهٔ اصلی فایل، تصاویر کارت‌ها یکسان مانده‌اند که پیش از انتشار با عکس اختصاصی جایگزین می‌شوند.</p>
+            </div>
+          </aside>
+
+          <div>
+            <div class="col-caption"><span>DESKTOP · 1440 × 3445</span><span class="live-tag">● REAL PNG</span></div>
+            <div class="design-frame">
+              <img src="assets/mahsa-courses-desktop.png" alt="کاتالوگ دوره‌ها مهسا شمس — دسکتاپ" data-dims="1440 × 3445" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <div>
+            <div class="col-caption"><span>MOBILE · 360 × 4369</span><span class="live-tag">● REAL PNG</span></div>
+            <div class="mobile-bezel">
+              <div class="mobile-bezel-inner">
+                <img src="assets/mahsa-courses-mobile.png" alt="کاتالوگ دوره‌ها مهسا شمس — موبایل" data-dims="360 × 4369" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-band">
+          <h3>ت) تقویم رزرو وقت مشاوره (Calendar) — دسکتاپ + موبایل</h3>
+          <span>همراه با بازنگری صادقانهٔ ساختار فایل و دامنهٔ پنل دانشجو و ادمین</span>
+        </div>
+
+        <div class="showcase-grid reveal">
+          <aside class="notes-rail">
+            <div class="rail-note">
+              <span class="idx">01 · BOOKING</span>
+              <h4>تقویم رزرو وقت</h4>
+              <p>انتخاب روز و ساعت‌های خالی/رزروشده با مودال تأیید شفاف.</p>
+            </div>
+            <div class="rail-note">
+              <span class="idx">02 · PORTAL</span>
+              <h4>دامنهٔ پنل و ادمین</h4>
+              <p>شامل جلسات من، پلیر ویدیو، تمرین‌های داخلی و نماهای مدیریت تمرین‌ها و سمپل‌ها.</p>
+            </div>
+            <div class="rail-note subtle">
+              <span class="idx">RETRO</span>
+              <h4>اگر دوباره می‌ساختم</h4>
+              <p>کامپوننت‌ها را به صفحهٔ مستقل Design System می‌بردم و لایه‌ها/کیت‌های نامرتبط را پاک‌سازی می‌کردم.</p>
+            </div>
+          </aside>
+
+          <div>
+            <div class="col-caption"><span>DESKTOP · 1440 × 1497</span><span class="live-tag">● REAL PNG</span></div>
+            <div class="design-frame">
+              <img src="assets/mahsa-calendar-desktop.png" alt="تقویم آموزشی مهسا شمس — دسکتاپ" data-dims="1440 × 1497" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <div>
+            <div class="col-caption"><span>MOBILE · 360 × 1354</span><span class="live-tag">● REAL PNG</span></div>
+            <div class="mobile-bezel">
+              <div class="mobile-bezel-inner">
+                <img src="assets/mahsa-calendar-mobile.png" alt="تقویم آموزشی مهسا شمس — موبایل" data-dims="360 × 1354" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="evidence-note">
+          سایر صفحات طراحی‌شده در فایل <strong>مهسا شمس</strong> (دسکتاپ + موبایل): <strong>دوره تافل</strong>، <strong>سمپل</strong>، <strong>بلاگ</strong>، <strong>جلسات من و پلیر ویدیو</strong>، <strong>تمرین‌ها</strong> و <strong>نماهای ادمین</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04: TESTADY (SAAS WEBSITE + USER DASHBOARD)
+         ====================================================================== -->
+    <section id="testady" class="project-section" style="--section-accent: var(--accent-testady);">
+      <div class="container">
+        <div class="project-head">
+          <div>
+            <div class="eyebrow"><span class="dot"></span>04 · SAAS CASE STUDY · TESTADY</div>
+            <h2>تستادی — وب‌سایت و داشبورد کاربری SaaS</h2>
+            <p>خروجی واقعی و کامل صفحات وب‌سایت (کارفرما، جذب تستر، مشتریان) و پنل کاربری SaaS (خانه، پروژه‌ها، تست‌ها و جمع‌بندی/پرداخت تست) — بدون برش.</p>
+          </div>
+          <div class="meta-specs">
+            <div class="meta-spec"><label>نقش</label><strong>طراح محصول انفرادی</strong></div>
+            <div class="meta-spec"><label>سال</label><strong>۱۴۰۴–۱۴۰۵</strong></div>
+            <div class="meta-spec"><label>حوزه</label><strong class="en">SaaS + Dashboard</strong></div>
+            <div class="meta-spec"><label>زبان</label><strong class="en">Persian / RTL</strong></div>
+          </div>
+        </div>
+
+        <div class="sub-band">
+          <h3>الف) صفحهٔ اصلی کارفرما (Employer Landing) — نمایش کامل</h3>
+          <span>خروجی واقعی باکیفیت از فیگما (2041 × 9777)</span>
+        </div>
+
+        <div class="showcase-grid-single reveal">
+          <aside class="notes-rail">
+            <div class="rail-note">
+              <span class="idx">01 · POSITIONING</span>
+              <h4>ساختار روشن SaaS</h4>
+              <p>تفکیک مسیر کارفرما (B2B) و تستر (B2C) از همان نوار ناوبری و Hero.</p>
+            </div>
+            <div class="rail-note">
+              <span class="idx">02 · TRUST</span>
+              <h4>نمایش کاربرد واقعی</h4>
+              <p>مراحل کار، نمونه تست‌های کاربران، نقشهٔ شبکهٔ تسترها و گزارش‌های صنایع.</p>
+            </div>
+            <div class="rail-note subtle">
+              <span class="idx">CLEANUP</span>
+              <h4>اصلاح قبل از انتشار</h4>
+              <p>چند متن نمونه و غلط املایی داخل پروتوتایپ پیش از ارائهٔ عمومی اصلاح می‌شوند.</p>
+            </div>
+          </aside>
+
+          <div>
+            <div class="col-caption"><span>LANDING · 2041 × 9777</span><span class="live-tag">● REAL PNG</span></div>
+            <div class="design-frame">
+              <img src="assets/testady-landing-full.png" alt="صفحه اصلی کارفرما تستادی" data-dims="2041 × 9777" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-band">
+          <h3>ب) صفحهٔ جذب تستر و صفحهٔ مشتریان (کامل و بدون برش)</h3>
+          <span>مسیر اختصاصی B2C و نمودار تعاملی صنایع</span>
+        </div>
+
+        <div class="showcase-grid-single reveal">
+          <aside class="notes-rail">
+            <div class="rail-note">
+              <span class="idx">01 · B2C FLOW</span>
+              <h4>جذب تستر</h4>
+              <p>پیام ساده، دایره‌های هم‌مرکز با آواتار کاربران واقعی و CTA مستقیم ثبت‌نام.</p>
+            </div>
+            <div class="rail-note">
+              <span class="idx">02 · CLIENTS</span>
+              <h4>مشتریان و صنایع</h4>
+              <p>خوشه‌بندی بصری صنایع حول هستهٔ تستادی برای درک سریع پوشش بازار.</p>
+            </div>
+          </aside>
+
+          <div class="grid-2">
+            <div>
+              <div class="col-caption"><span>TESTER · 1920 × 5344</span><span class="live-tag">● REAL PNG</span></div>
+              <div class="design-frame">
+                <img src="assets/testady-tester-full.png" alt="صفحه جذب تستر تستادی" data-dims="1920 × 5344" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div>
+              <div class="col-caption"><span>CLIENTS · 1920 × 8782</span><span class="live-tag">● REAL PNG</span></div>
+              <div class="design-frame">
+                <img src="assets/testady-clients-full.png" alt="صفحه مشتریان تستادی" data-dims="1920 × 8782" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-band">
+          <h3>پ) داشبورد کاربری SaaS — ۴ صفحهٔ کلیدی با کیفیت کامل</h3>
+          <span>خانه · پروژه‌ها · تست‌ها · جمع‌بندی و پرداخت هزینهٔ تست</span>
+        </div>
+
+        <div class="showcase-grid-single reveal">
+          <aside class="notes-rail">
+            <div class="rail-note">
+              <span class="idx">01 · NAVIGATION</span>
+              <h4>منوی کناری ثابت</h4>
+              <p>خانه، پروژه‌ها، تست‌ها، الگوهای تست، پشتیبانی و تنظیمات با کارت اعتبار مالی.</p>
+            </div>
+            <div class="rail-note">
+              <span class="idx">02 · DATA UI</span>
+              <h4>جدول وضعیت تست‌ها</h4>
+              <p>اسکن سریع با برچسب‌های رنگی (انجام‌شده، پیش‌نویس، فعال) و فیلتر.</p>
+            </div>
+            <div class="rail-note">
+              <span class="idx">03 · CHECKOUT</span>
+              <h4>جمع‌بندی ساخت تست</h4>
+              <p>خلاصهٔ ۴ مرحلهٔ تعریف تست در کنار صورتحساب زنده و تعداد تسترها.</p>
+            </div>
+          </aside>
+
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <div>
+              <div class="col-caption"><span>DASHBOARD HOME · 1440 × 1024</span><span class="live-tag">● REAL PNG</span></div>
+              <div class="design-frame">
+                <img src="assets/testady-dash-home.png" alt="داشبورد خانه تستادی" data-dims="1440 × 1024" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <div class="col-caption"><span>PROJECTS · 1440 × 1024</span><span class="live-tag">● REAL PNG</span></div>
+                <div class="design-frame">
+                  <img src="assets/testady-dash-projects.png" alt="صفحه پروژه‌های تستادی" data-dims="1440 × 1024" loading="lazy" decoding="async" />
+                </div>
+              </div>
+              <div>
+                <div class="col-caption"><span>TESTS TABLE · 1440 × 1024</span><span class="live-tag">● REAL PNG</span></div>
+                <div class="design-frame">
+                  <img src="assets/testady-dash-tests.png" alt="صفحه تست‌های تستادی" data-dims="1440 × 1024" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="col-caption"><span>TEST SUMMARY &amp; PAYMENT · 1440 × 2264</span><span class="live-tag">● REAL PNG</span></div>
+              <div class="design-frame">
+                <img src="assets/testady-dash-scenario.png" alt="جمع‌بندی و پرداخت هزینه تست در تستادی" data-dims="1440 × 2264" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         05: SELECTED ARCHIVE
+         ====================================================================== -->
+    <section id="archive" class="project-section white-bg" style="--section-accent: var(--ink);">
+      <div class="container">
+        <div class="project-head">
+          <div>
+            <div class="eyebrow"><span class="dot"></span>05 · SELECTED ARCHIVE · MORE WORK</div>
+            <h2>سایر پروژه‌های واقعی — تنوع فارسی (RTL) و انگلیسی (LTR)</h2>
+            <p>دو پروژهٔ انفرادی دیگر برای نمایش انعطاف زبان بصری متناسب با حوزهٔ محصول.</p>
+          </div>
+        </div>
+
+        <div class="grid-2 reveal">
+          <article class="archive-card">
+            <div class="archive-card-media">
+              <img src="assets/kadosabz.png" alt="پلتفرم کادو سبز" data-dims="Kado Sabz · RTL" loading="lazy" decoding="async" />
+            </div>
+            <div class="archive-card-cap">
+              <strong>کادو سبز (Kado Sabz)</strong>
+              <span>پلتفرم خیریه و جمع‌آوری کمک آنلاین · فارسی / RTL</span>
+            </div>
+          </article>
+
+          <article class="archive-card">
+            <div class="archive-card-media">
+              <img src="assets/saman-motazedi.png" alt="پورتفولیو سامان معتضدی" data-dims="Saman Motazedi · LTR" loading="lazy" decoding="async" />
+            </div>
+            <div class="archive-card-cap">
+              <strong>سامان معتضدی (Saman Motazedi)</strong>
+              <span>وب‌سایت شخصی مینیمال · انگلیسی / LTR</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CLOSING CONTACT SECTION
+         ====================================================================== -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-grid-outer">
+          <div>
+            <div class="eyebrow" style="color:#A1A1AA;"><span class="dot" style="background:#FFFFFF;"></span>LET'S WORK TOGETHER</div>
+            <h2>آمادهٔ همکاری روی طراحی محصول و معماری دیزاین سیستم</h2>
+            <p>
+              جزئیات کامل، مستندات توکن‌ها و فایل‌های فیگما در جلسهٔ مصاحبهٔ زنده قابل بررسی و ارائه هستند.
+            </p>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-row">
+              <label>ایمیل</label>
+              <a href="mailto:ghadamiali1373@gmail.com">ghadamiali1373@gmail.com</a>
+            </div>
+            <div class="contact-row">
+              <label>تلفن تماس</label>
+              <a href="tel:09910408935">09910408935</a>
+            </div>
+            <div class="contact-row">
+              <label>لینکدین</label>
+              <a href="https://www.linkedin.com/in/ali-ghadami-11975a230" target="_blank" rel="noopener noreferrer">linkedin.com/in/ali-ghadami-11975a230</a>
+            </div>
+            <div class="contact-row">
+              <label>موقعیت و نوع همکاری</label>
+              <span style="direction:rtl;">ساری و تهران، ایران · Remote</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer-bottom">
+          <span>علی قدمی · Product Designer &amp; Design System Engineer</span>
+          <span class="mono">PORTFOLIO EDITION · 2025–2026</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. MULTI-BRAND DESIGN SYSTEM DATA & HELPERS
+    // =========================================================================
+    const clamp = (val, min = 0, max = 1) => Math.min(Math.max(val, min), max);
+    const lerp = (a, b, t) => a + (b - a) * clamp(t);
+
+    const DS_BRANDS = [
+      {
+        id: 'blue',
+        name: 'آبی',
+        en: 'Blue',
+        accent: '#4B63D6',
+        accentDark: '#5B74E8',
+        onAccentLight: '#FFFFFF',
+        onAccentDark: '#FFFFFF',
+        darkSurface: '#13182E',
+        darkBorder: 'rgba(91, 116, 232, 0.30)',
+        badgeBgLight: 'rgba(75, 99, 214, 0.14)',
+        badgeTextLight: '#374BB5',
+        badgeBgDark: 'rgba(91, 116, 232, 0.22)',
+        badgeTextDark: '#A5B4FC',
+        glow: 'rgba(75, 99, 214, 0.42)',
+        angle: -54,
+        lightMetric: '۶.۰M دلار',
+        lightDelta: '+۶۰٪',
+        darkMetric: '۵.۴M دلار',
+        darkDelta: '+۴۴٪'
+      },
+      {
+        id: 'yellow',
+        name: 'زرد',
+        en: 'Yellow',
+        accent: '#FACC15',
+        accentDark: '#FACC15',
+        onAccentLight: '#09090B',
+        onAccentDark: '#09090B',
+        darkSurface: '#1C1A12',
+        darkBorder: 'rgba(250, 204, 21, 0.30)',
+        badgeBgLight: 'rgba(250, 204, 21, 0.22)',
+        badgeTextLight: '#854D0E',
+        badgeBgDark: 'rgba(250, 204, 21, 0.20)',
+        badgeTextDark: '#FDE047',
+        glow: 'rgba(250, 204, 21, 0.38)',
+        angle: 18,
+        lightMetric: '۵.۶M دلار',
+        lightDelta: '+۴۹٪',
+        darkMetric: '۶.۵M دلار',
+        darkDelta: '+۷۴٪'
+      },
+      {
+        id: 'red',
+        name: 'قرمز',
+        en: 'Red',
+        accent: '#D94A38',
+        accentDark: '#E55A48',
+        onAccentLight: '#FFFFFF',
+        onAccentDark: '#FFFFFF',
+        darkSurface: '#1E1414',
+        darkBorder: 'rgba(229, 90, 72, 0.30)',
+        badgeBgLight: 'rgba(217, 74, 56, 0.14)',
+        badgeTextLight: '#B91C1C',
+        badgeBgDark: 'rgba(229, 90, 72, 0.22)',
+        badgeTextDark: '#FCA5A5',
+        glow: 'rgba(217, 74, 56, 0.42)',
+        angle: 90,
+        lightMetric: '۶.۲M دلار',
+        lightDelta: '+۶۵٪',
+        darkMetric: '۵.۵M دلار',
+        darkDelta: '+۴۶٪'
+      },
+      {
+        id: 'lime',
+        name: 'لیمویی',
+        en: 'Lime',
+        accent: '#84CC16',
+        accentDark: '#84CC16',
+        onAccentLight: '#09090B',
+        onAccentDark: '#09090B',
+        darkSurface: '#131C13',
+        darkBorder: 'rgba(132, 204, 22, 0.30)',
+        badgeBgLight: 'rgba(132, 204, 22, 0.18)',
+        badgeTextLight: '#3F6212',
+        badgeBgDark: 'rgba(132, 204, 22, 0.20)',
+        badgeTextDark: '#BEF264',
+        glow: 'rgba(132, 204, 22, 0.40)',
+        angle: 162,
+        lightMetric: '۶.۸M دلار',
+        lightDelta: '+۸۱٪',
+        darkMetric: '۶.۱M دلار',
+        darkDelta: '+۶۳٪'
+      },
+      {
+        id: 'mono',
+        name: 'مونو',
+        en: 'Mono',
+        accent: '#18181B',
+        accentDark: '#E4E4E7',
+        onAccentLight: '#FFFFFF',
+        onAccentDark: '#09090B',
+        darkSurface: '#151517',
+        darkBorder: 'rgba(244, 244, 245, 0.20)',
+        badgeBgLight: 'rgba(24, 24, 27, 0.09)',
+        badgeTextLight: '#27272A',
+        badgeBgDark: 'rgba(244, 244, 245, 0.14)',
+        badgeTextDark: '#E4E4E7',
+        glow: 'rgba(228, 228, 231, 0.30)',
+        angle: 234,
+        lightMetric: '۵.۴M دلار',
+        lightDelta: '+۴۳٪',
+        darkMetric: '۶.۶M دلار',
+        darkDelta: '+۷۷٪'
+      }
+    ];
+
+    let lastOrbitBrandIdx = -1;
+
+    function createThemeCardMarkup(brand, isDark) {
+      const surface = isDark ? brand.darkSurface : '#FFFFFF';
+      const border = isDark ? brand.darkBorder : '#E4E4E7';
+      const text = isDark ? '#FAFAFA' : '#09090B';
+      const muted = isDark ? '#A1A1AA' : '#71717A';
+      const accent = isDark ? brand.accentDark : brand.accent;
+      const onAccent = isDark ? brand.onAccentDark : brand.onAccentLight;
+      const badgeBg = isDark ? brand.badgeBgDark : brand.badgeBgLight;
+      const badgeText = isDark ? brand.badgeTextDark : brand.badgeTextLight;
+      const metric = isDark ? brand.darkMetric : brand.lightMetric;
+      const delta = isDark ? brand.darkDelta : brand.lightDelta;
+      const linkColor = isDark && brand.id === 'mono' ? '#E4E4E7' : accent;
+      const modeLabel = isDark ? 'تیره' : 'روشن';
+
+      return (
+        '<article class="ds-kpi-theme" style="' +
+          '--tr-surface:' + surface + ';' +
+          '--tr-border:' + border + ';' +
+          '--tr-text:' + text + ';' +
+          '--tr-accent:' + accent + ';' +
+          '--tr-on-accent:' + onAccent + ';' +
+        '">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<span style="font-size:10.5px;font-weight:700;color:' + muted + ';">' + brand.name + ' · ' + modeLabel + '</span>' +
+            '<span style="width:28px;height:14px;border-radius:999px;background:' + accent + ';padding:2px;display:flex;align-items:center;justify-content:' + (isDark ? 'flex-end' : 'flex-start') + ';">' +
+              '<span style="width:10px;height:10px;border-radius:50%;background:' + onAccent + ';display:block;"></span>' +
+            '</span>' +
+          '</div>' +
+          '<div>' +
+            '<div style="font-size:10px;color:' + muted + ';margin-bottom:3px;">درآمد ماهانه</div>' +
+            '<div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;">' +
+              '<strong class="tnum" style="font-size:19px;font-weight:900;letter-spacing:-0.02em;">' + metric + '</strong>' +
+              '<span dir="ltr" class="tnum" style="font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;background:' + badgeBg + ';color:' + badgeText + ';">' + delta + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:8px;">' +
+            '<div style="font-size:10.5px;font-weight:700;color:' + linkColor + ';display:flex;align-items:center;gap:4px;"><span>مشاهده گزارش</span><span>←</span></div>' +
+            '<div class="ds-kpi-theme-cta">شروع کنید</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    function buildThemesMatrix() {
+      const lightRow = document.getElementById('ds-light-row');
+      const darkRow = document.getElementById('ds-dark-row');
+      if (lightRow) {
+        lightRow.innerHTML = DS_BRANDS.map((b) => createThemeCardMarkup(b, false)).join('');
+      }
+      if (darkRow) {
+        darkRow.innerHTML = DS_BRANDS.map((b) => createThemeCardMarkup(b, true)).join('');
+      }
+    }
+
+    function renderOrbitBrand(idx) {
+      const safeIdx = clamp(Math.floor(idx), 0, DS_BRANDS.length - 1);
+      if (safeIdx === lastOrbitBrandIdx) return;
+      lastOrbitBrandIdx = safeIdx;
+
+      const brand = DS_BRANDS[safeIdx];
+      const rad = (brand.angle * Math.PI) / 180;
+      const bx = 260 + 172 * Math.cos(rad);
+      const by = 260 + 172 * Math.sin(rad);
+      const ix = 260 + 108 * Math.cos(rad);
+      const iy = 260 + 108 * Math.sin(rad);
+
+      const aura = document.getElementById('ds-ch3-aura');
+      if (aura) {
+        aura.style.background = 'radial-gradient(circle at 50% 52%, ' + brand.glow + ' 0%, transparent 54%)';
+      }
+
+      const innerOrbit = document.getElementById('ds-inner-orbit');
+      if (innerOrbit) innerOrbit.setAttribute('stroke', brand.accentDark);
+
+      const beam = document.getElementById('ds-orbit-beam');
+      if (beam) {
+        beam.setAttribute('x1', bx.toFixed(1));
+        beam.setAttribute('y1', by.toFixed(1));
+        beam.setAttribute('stroke', brand.accentDark);
+      }
+
+      const nodeIn = document.getElementById('ds-orbit-node-in');
+      if (nodeIn) {
+        nodeIn.setAttribute('cx', ix.toFixed(1));
+        nodeIn.setAttribute('cy', iy.toFixed(1));
+        nodeIn.setAttribute('fill', brand.accentDark);
+      }
+
+      const cta = document.getElementById('ds-orbital-cta');
+      if (cta) {
+        cta.style.backgroundColor = brand.accentDark;
+        cta.style.color = brand.onAccentDark;
+        cta.style.boxShadow = '0 0 36px ' + brand.glow;
+      }
+
+      const readout = document.getElementById('ds-orbital-readout');
+      if (readout) {
+        readout.textContent = brand.en.toUpperCase() + ' → ' + brand.accentDark;
+      }
+
+      const brandsGroup = document.getElementById('ds-orbit-brands');
+      if (brandsGroup) {
+        const ns = 'http://www.w3.org/2000/svg';
+        brandsGroup.innerHTML = '';
+        DS_BRANDS.forEach((b, i) => {
+          const bRad = (b.angle * Math.PI) / 180;
+          const x = 260 + 172 * Math.cos(bRad);
+          const y = 260 + 172 * Math.sin(bRad);
+          const isActive = i === safeIdx;
+
+          if (isActive) {
+            const halo = document.createElementNS(ns, 'circle');
+            halo.setAttribute('cx', x.toFixed(1));
+            halo.setAttribute('cy', y.toFixed(1));
+            halo.setAttribute('r', '20');
+            halo.setAttribute('fill', 'none');
+            halo.setAttribute('stroke', b.accentDark);
+            halo.setAttribute('stroke-width', '1.5');
+            halo.setAttribute('stroke-opacity', '0.85');
+            brandsGroup.appendChild(halo);
+          }
+
+          const dot = document.createElementNS(ns, 'circle');
+          dot.setAttribute('cx', x.toFixed(1));
+          dot.setAttribute('cy', y.toFixed(1));
+          dot.setAttribute('r', isActive ? '12' : '9');
+          dot.setAttribute('fill', b.id === 'mono' ? '#18181B' : b.accent);
+          dot.setAttribute('stroke', b.id === 'mono' ? '#FFFFFF' : 'rgba(255,255,255,0.45)');
+          dot.setAttribute('stroke-width', '1.5');
+          brandsGroup.appendChild(dot);
+
+          const label = document.createElementNS(ns, 'text');
+          label.setAttribute('x', (x + (x > 260 ? 22 : -22)).toFixed(1));
+          label.setAttribute('y', (y + 4).toFixed(1));
+          label.setAttribute('text-anchor', x > 260 ? 'start' : 'end');
+          label.setAttribute('fill', isActive ? '#FFFFFF' : '#71717A');
+          label.setAttribute('font-size', '12');
+          label.setAttribute('font-weight', isActive ? '700' : '500');
+          label.textContent = b.name;
+          brandsGroup.appendChild(label);
+        });
+      }
+    }
+
+    // =========================================================================
+    // 2. SCROLLYTELLING PROGRESS ENGINE
+    // =========================================================================
+    function calcSectionProgress(el, isSticky) {
+      if (!el) return 0;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      if (isSticky) {
+        const scrollable = el.offsetHeight - vh;
+        if (scrollable <= 0) return 0.5;
+        return clamp(-rect.top / scrollable);
+      }
+      const total = el.offsetHeight + vh;
+      return total > 0 ? clamp((vh - rect.top) / total) : 0;
+    }
+
+    function handleScroll() {
+      try {
+        const vh = window.innerHeight || 1;
+        const docScrollable = document.documentElement.scrollHeight - vh;
+        const globalProgress = docScrollable > 0 ? clamp(window.scrollY / docScrollable) : 0;
+
+        const progressBar = document.getElementById('scroll-progress-bar');
+        if (progressBar) {
+          progressBar.style.width = (globalProgress * 100).toFixed(2) + '%';
+        }
+
+        const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+        let currentSectionId = '';
+        ['design-system', 'bordar', 'mahsa', 'testady', 'archive', 'contact'].forEach((id) => {
+          const sec = document.getElementById(id);
+          if (sec && sec.getBoundingClientRect().top <= vh * 0.38) {
+            currentSectionId = id;
+          }
+        });
+        navLinks.forEach((link) => {
+          const targetId = (link.getAttribute('href') || '').slice(1);
+          link.classList.toggle('active', targetId === currentSectionId);
+        });
+
+        const ch3 = document.getElementById('ds-ch3');
+        if (ch3) {
+          const p3 = calcSectionProgress(ch3, true);
+          const brandIdx = Math.min(DS_BRANDS.length - 1, Math.floor(p3 * DS_BRANDS.length));
+          renderOrbitBrand(brandIdx);
+        }
+
+        const ch4 = document.getElementById('ds-ch4');
+        if (ch4) {
+          const p4 = calcSectionProgress(ch4, true);
+          ch4.querySelectorAll('.ds-kpi-theme').forEach((card, i) => {
+            const delay = i * 0.045;
+            const t = clamp((p4 * 1.45 - delay) / 0.35 + 0.35);
+            card.style.opacity = lerp(0.45, 1, t).toFixed(2);
+            card.style.transform = 'translateY(' + lerp(16, 0, t).toFixed(1) + 'px)';
+          });
+        }
+
+        const ch5 = document.getElementById('ds-ch5');
+        if (ch5) {
+          const p5 = calcSectionProgress(ch5, false);
+          const wireDraw = clamp((p5 - 0.1) / 0.68);
+          const offset = lerp(1300, 0, wireDraw).toFixed(1);
+          ch5.querySelectorAll('.ds-wire-path').forEach((path) => {
+            path.setAttribute('stroke-dashoffset', offset);
+          });
+        }
+
+        const ch6 = document.getElementById('ds-ch6');
+        if (ch6) {
+          const p6 = calcSectionProgress(ch6, true);
+          const activeStep = Math.min(3, Math.floor(p6 * 4));
+
+          ch6.querySelectorAll('.ds-wf-step').forEach((stepEl) => {
+            const idx = Number(stepEl.getAttribute('data-wf') || 0);
+            stepEl.classList.toggle('active', idx === activeStep);
+            stepEl.classList.toggle('passed', idx < activeStep);
+          });
+
+          ch6.querySelectorAll('.ds-neon-pulse').forEach((pulse, i) => {
+            const offset = lerp(200, -460, clamp(p6 * 1.15 - i * 0.04)).toFixed(1);
+            pulse.setAttribute('stroke-dashoffset', offset);
+          });
+
+          ch6.querySelectorAll('.ds-win-pane[data-win]').forEach((pane) => {
+            const idx = Number(pane.getAttribute('data-win') || 0);
+            const color = pane.getAttribute('data-color') || '#4B63D6';
+            const lit = idx <= activeStep;
+            pane.style.backgroundColor = lit ? color : '#0B0B0E';
+            pane.style.boxShadow = lit ? '0 0 20px ' + color : 'none';
+          });
+        }
+
+        const ch8 = document.getElementById('ds-ch8');
+        if (ch8) {
+          const p8 = calcSectionProgress(ch8, false);
+          const nib = document.getElementById('ds-pen-nib');
+          if (nib) {
+            nib.setAttribute(
+              'transform',
+              'translate(' + lerp(290, 240, p8).toFixed(1) + ', ' + lerp(55, 25, p8).toFixed(1) + ') rotate(32)'
+            );
+          }
+          const t1 = document.getElementById('ds-torus-1');
+          const t2 = document.getElementById('ds-torus-2');
+          if (t1) t1.style.transform = 'rotate(' + lerp(0, 180, p8).toFixed(1) + 'deg)';
+          if (t2) t2.style.transform = 'rotate(' + lerp(0, -180, p8).toFixed(1) + 'deg)';
+        }
+      } catch (err) {
+        // جلوگیری از توقف اسکرول
+      }
+    }
+
+    // =========================================================================
+    // 3. INITIALIZATION & GRACEFUL IMAGE FALLBACK
+    // =========================================================================
+    function initPortfolio() {
+      buildThemesMatrix();
+      renderOrbitBrand(0);
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
+        );
+        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      }
+
+      document.querySelectorAll('img[src^="assets/"]').forEach((img) => {
+        img.addEventListener('error', () => {
+          if (img.dataset.fallbackApplied === '1') return;
+          img.dataset.fallbackApplied = '1';
+          const src = img.getAttribute('src') || '';
+          const dims = img.getAttribute('data-dims') || '';
+          const alt = img.getAttribute('alt') || 'تصویر پروژه';
+          img.style.display = 'none';
+          const box = document.createElement('div');
+          box.className = 'asset-fallback';
+          box.innerHTML =
+            '<strong>' + alt + '</strong>' +
+            '<code>' + src + (dims ? ' · ' + dims : '') + '</code>';
+          img.insertAdjacentElement('afterend', box);
+        });
+      });
+    }
+
+    let scrollRafId = null;
+    function onScrollFrame() {
+      if (scrollRafId) cancelAnimationFrame(scrollRafId);
+      scrollRafId = requestAnimationFrame(handleScroll);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        initPortfolio();
+        handleScroll();
+      });
+    } else {
+      initPortfolio();
+      handleScroll();
+    }
+
+    window.addEventListener('load', handleScroll);
+    window.addEventListener('scroll', onScrollFrame, { passive: true });
+    window.addEventListener('resize', onScrollFrame, { passive: true });
+  </script>
+</body>
+</html>
